@@ -344,6 +344,7 @@ let currentData = null
 let lightboxImages = []
 let lightboxIndex = 0
 const HISTORY_KEY = "tikydl_history"
+let pendingFetch = null
 
 function sanitize(str) {
   return str.replace(/[<>:"/\\|?*]/g, "").trim() || "download"
@@ -468,29 +469,27 @@ function setFetching(state) {
   fetchBtn.disabled = state
   fetchBtnText.textContent = state ? "Fetching..." : "Fetch"
   fetchBtnSpinner.classList.toggle("hidden", !state)
-  if (state) {
-    resultSkeleton.classList.remove("hidden")
-    resultSkeleton.style.display = "flex"
-    result.classList.add("hidden")
-    result.style.display = "none"
-  } else {
-    resultSkeleton.style.display = "none"
-  }
+}
+function showSkeleton() {
+  resultSkeleton.classList.remove("hidden")
+  resultSkeleton.style.display = "flex"
+  result.classList.add("hidden")
+  result.style.display = "none"
+  emptyState.style.display = "none"
+}
+function hideSkeleton() {
+  resultSkeleton.style.display = "none"
 }
 
 async function downloadFile(fileUrl, filename) {
   loader.classList.add("active")
   try {
-    const resp = await fetch(`/api/download?url=${encodeURIComponent(fileUrl)}`)
-    if (!resp.ok) throw new Error("Download failed")
-    const blob = await resp.blob()
     const a = document.createElement("a")
-    a.href = URL.createObjectURL(blob)
+    a.href = `/api/download?url=${encodeURIComponent(fileUrl)}`
     a.download = sanitize(filename)
     document.body.appendChild(a)
     a.click()
     document.body.removeChild(a)
-    setTimeout(() => URL.revokeObjectURL(a.href), 60000)
     toast("Download started", "success")
   } catch (err) {
     toast(err.message || "Download failed", "error")
@@ -517,29 +516,38 @@ async function handleFetch() {
   }
   if (url !== rawUrl) urlInput.value = url
 
+  if (pendingFetch) pendingFetch.abort()
+  const controller = new AbortController()
+  pendingFetch = controller
+
   setFetching(true)
+  showSkeleton()
   try {
     const resp = await fetch("/api/fetch", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ url })
+      body: JSON.stringify({ url }),
+      signal: controller.signal
     })
     const data = await resp.json()
     if (!resp.ok) throw new Error(data.error || "Failed to fetch")
+    if (controller.signal.aborted) return
     currentData = data
     renderResult(data)
-    emptyState.style.display = "none"
     addToHistory(data)
     toast("Content fetched successfully", "success")
     confetti()
   } catch (err) {
-    resultSkeleton.style.display = "none"
+    if (err.name === "AbortError") return
+    hideSkeleton()
     result.classList.add("hidden")
     result.style.display = "none"
     emptyState.style.display = "block"
     toast(err.message, "error")
   } finally {
+    if (pendingFetch === controller) pendingFetch = null
     setFetching(false)
+    hideSkeleton()
   }
 }
 
@@ -784,23 +792,21 @@ function bindResultEvents(data) {
   if (dlAll && data.images) {
     dlAll.addEventListener("click", async () => {
       loader.classList.add("active")
-      let ok = 0
-      for (let i = 0; i < data.images.length; i++) {
-        try {
-          const r = await fetch(`/api/download?url=${encodeURIComponent(data.images[i])}`)
-          if (!r.ok) continue
-          const b = await r.blob()
-          const a = document.createElement("a")
-          a.href = URL.createObjectURL(b)
-          a.download = `tiktok_photo_${i + 1}.jpg`
-          document.body.appendChild(a)
-          a.click()
-          document.body.removeChild(a)
-          setTimeout(() => URL.revokeObjectURL(a.href), 60000)
-          ok++
-        } catch {}
-      }
+      const results = await Promise.allSettled(data.images.map(async (imgUrl, i) => {
+        const r = await fetch(`/api/download?url=${encodeURIComponent(imgUrl)}`)
+        if (!r.ok) throw new Error("Download failed")
+        const b = await r.blob()
+        const a = document.createElement("a")
+        a.href = URL.createObjectURL(b)
+        a.download = `tiktok_photo_${i + 1}.jpg`
+        document.body.appendChild(a)
+        a.click()
+        document.body.removeChild(a)
+        setTimeout(() => URL.revokeObjectURL(a.href), 60000)
+        return true
+      }))
       loader.classList.remove("active")
+      const ok = results.filter(r => r.status === "fulfilled").length
       toast(ok > 0 ? `Downloaded ${ok} photo${ok > 1 ? "s" : ""}` : "Download failed", ok > 0 ? "success" : "error")
     })
   }

@@ -13,6 +13,15 @@ const IS_RENDER = !!process.env.RENDER
 const downloadHistory = []
 const MAX_HISTORY = 50
 
+const fetchCache = new Map()
+const CACHE_TTL = 5 * 60 * 1000
+setInterval(() => {
+  const now = Date.now()
+  for (const [key, entry] of fetchCache) {
+    if (now - entry.timestamp > CACHE_TTL) fetchCache.delete(key)
+  }
+}, 60 * 1000)
+
 app.set("trust proxy", 1)
 app.use(express.json({ limit: "1mb" }))
 app.use(express.static(path.join(__dirname, "public")))
@@ -63,11 +72,15 @@ app.post("/api/fetch", async (req, res) => {
     const url = extractTikTokUrl(rawUrl)
     if (!url) return res.status(400).json({ error: "Invalid TikTok URL format" })
 
+    const cached = fetchCache.get(url)
+    if (cached) return res.json(cached.data)
+
     let lastErr = null
     for (const source of API_SOURCES) {
       try {
         const data = await source.fetch(url)
         data.source_url = url
+        fetchCache.set(url, { data, timestamp: Date.now() })
         if (data.author?.unique_id || data.id) {
           downloadHistory.unshift({
             id: data.id,
@@ -112,6 +125,7 @@ app.get("/api/download", async (req, res) => {
       }
     })
 
+    res.setHeader("Cache-Control", "public, max-age=86400")
     const ct = response.headers["content-type"] || "application/octet-stream"
     const disp = response.headers["content-disposition"] || ""
     res.setHeader("Content-Type", ct)

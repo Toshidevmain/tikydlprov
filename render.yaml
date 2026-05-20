@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: tikydl
+    runtime: node
+    repo: https://github.com/Toshidevmain/tikydlpro
+    plan: free
+    region: oregon
+    buildCommand: npm install
+    startCommand: node index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: KEEPALIVE_URL
+        sync: false

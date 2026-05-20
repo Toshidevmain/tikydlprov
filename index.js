@@ -7,6 +7,8 @@ import rateLimit from "express-rate-limit"
 const app = express()
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const PORT = process.env.PORT || 3000
+const APP_URL = process.env.RENDER_EXTERNAL_URL || process.env.KEEPALIVE_URL || ""
+const IS_RENDER = !!process.env.RENDER
 
 const downloadHistory = []
 const MAX_HISTORY = 50
@@ -124,11 +126,38 @@ app.get("/api/download", async (req, res) => {
 })
 
 app.get("/api/health", (req, res) => {
-  res.json({ status: "ok", uptime: process.uptime(), timestamp: Date.now() })
+  res.json({ status: "ok", uptime: process.uptime(), timestamp: Date.now(), render: IS_RENDER })
 })
 
 app.get("/api/history", (req, res) => {
   res.json(downloadHistory.slice(0, 20))
 })
 
-app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`))
+app.get("/api/ping", (req, res) => {
+  res.json({ pong: true, time: Date.now() })
+})
+
+const server = app.listen(PORT, "0.0.0.0", () => {
+  const addr = `http://0.0.0.0:${PORT}`
+  console.log(`\n  TIKYDL Pro v3`)
+  console.log(`  ${IS_RENDER ? "Hosted on Render" : "Local"}  ${addr}`)
+  console.log(`  Health  ${addr}/api/health`)
+  console.log()
+
+  if (APP_URL && !IS_RENDER) {
+    console.log("  Keep-alive enabled — pinging every 10 min")
+    setInterval(async () => {
+      try {
+        await axios.get(`${APP_URL}/api/ping`, { timeout: 10000 })
+        console.log("  Keep-alive ping OK")
+      } catch (e) {
+        console.log(`  Keep-alive ping failed: ${e.message}`)
+      }
+    }, 10 * 60 * 1000)
+  }
+})
+
+process.on("SIGTERM", () => {
+  console.log("  SIGTERM received — shutting down")
+  server.close(() => process.exit(0))
+})

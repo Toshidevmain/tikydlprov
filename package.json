@@ -1,0 +1,14 @@
+{
+  "name": "tikydl-pro",
+  "version": "3.0.0",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "axios": "^1.11.0"
+  }
+}

@@ -13,6 +13,7 @@ const IS_RENDER = !!process.env.RENDER
 const downloadHistory = []
 const MAX_HISTORY = 50
 
+app.set("trust proxy", 1)
 app.use(express.json({ limit: "1mb" }))
 app.use(express.static(path.join(__dirname, "public")))
 

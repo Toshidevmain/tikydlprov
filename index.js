@@ -9,6 +9,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const PORT = process.env.PORT || 3000
 const APP_URL = process.env.RENDER_EXTERNAL_URL || process.env.KEEPALIVE_URL || ""
 const IS_RENDER = !!process.env.RENDER
+const IS_VERCEL = !!process.env.VERCEL
 
 const downloadHistory = []
 const MAX_HISTORY = 50
@@ -152,27 +153,31 @@ app.get("/api/ping", (req, res) => {
   res.json({ pong: true, time: Date.now() })
 })
 
-const server = app.listen(PORT, "0.0.0.0", () => {
-  const addr = `http://0.0.0.0:${PORT}`
-  console.log(`\n  TIKYDL Pro v3`)
-  console.log(`  ${IS_RENDER ? "Hosted on Render" : "Local"}  ${addr}`)
-  console.log(`  Health  ${addr}/api/health`)
-  console.log()
+if (!IS_VERCEL) {
+  const server = app.listen(PORT, "0.0.0.0", () => {
+    const addr = `http://0.0.0.0:${PORT}`
+    console.log(`\n  TIKYDL Pro v3`)
+    console.log(`  ${IS_RENDER ? "Hosted on Render" : "Local"}  ${addr}`)
+    console.log(`  Health  ${addr}/api/health`)
+    console.log()
 
-  if (APP_URL && !IS_RENDER) {
-    console.log("  Keep-alive enabled — pinging every 10 min")
-    setInterval(async () => {
-      try {
-        await axios.get(`${APP_URL}/api/ping`, { timeout: 10000 })
-        console.log("  Keep-alive ping OK")
-      } catch (e) {
-        console.log(`  Keep-alive ping failed: ${e.message}`)
-      }
-    }, 10 * 60 * 1000)
-  }
-})
+    if (APP_URL && !IS_RENDER) {
+      console.log("  Keep-alive enabled — pinging every 10 min")
+      setInterval(async () => {
+        try {
+          await axios.get(`${APP_URL}/api/ping`, { timeout: 10000 })
+          console.log("  Keep-alive ping OK")
+        } catch (e) {
+          console.log(`  Keep-alive ping failed: ${e.message}`)
+        }
+      }, 10 * 60 * 1000)
+    }
+  })
 
-process.on("SIGTERM", () => {
-  console.log("  SIGTERM received — shutting down")
-  server.close(() => process.exit(0))
-})
+  process.on("SIGTERM", () => {
+    console.log("  SIGTERM received — shutting down")
+    server.close(() => process.exit(0))
+  })
+}
+
+export default app

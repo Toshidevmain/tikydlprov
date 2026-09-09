@@ -2,7 +2,9 @@
 <html lang="en" data-theme="blue">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5">
+<meta name="theme-color" content="#F0F7FF">
+<meta name="color-scheme" content="light dark">
 <title>TIKYDL — Download TikTok Videos No Watermark</title>
 <meta name="description" content="Download TikTok videos without watermark, photos, and music — free, no login, unlimited.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232563EB'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/><polyline points='7 10 12 15 17 10'/><line x1='12' y1='15' x2='12' y2='3'/></svg>">
@@ -36,8 +38,8 @@
 [data-theme="dark"] .glass-card .glass-card{background:linear-gradient(135deg,rgba(20,30,60,0.6),rgba(30,40,80,0.4))}
 [data-theme="dark"] .download-btn{color:#fff}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;transition:background 0.5s,color 0.5s}
+html{scroll-behavior:smooth;overflow-x:hidden;width:100%}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;transition:background 0.5s,color 0.5s;min-height:100dvh;width:100%}
 ::selection{background:rgba(37,99,235,0.25);color:#fff}
 ::-webkit-scrollbar{width:5px}
 ::-webkit-scrollbar-track{background:transparent}
@@ -167,7 +169,196 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 30px var(--card) inset!important
 .heartbeat{animation:heartbeat 2s ease-in-out infinite}
 @keyframes logoFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-4px) rotate(2deg)}}
 .logo-float{animation:logoFloat 4s ease-in-out infinite}
-@media(max-width:640px){.toast-container{left:16px;right:16px}.toast{min-width:unset;width:100%}.history-panel{width:100%}.badge{font-size:12px;padding:4px 12px}.dl-grid{grid-template-columns:1fr}.card,.card-static,.glass-card{padding:16px!important}.card .card,.card-static .card-static{padding:12px!important}.glass-input{padding:14px 16px 14px 44px;font-size:14px}}
+main{width:100%;max-width:1100px;margin:0 auto;padding:0 max(16px, env(safe-area-inset-right)) 80px;overflow-x:hidden}
+@media(max-width:1024px){
+  .card{padding:24px}
+  .card-static{padding:20px}
+  .glass-card{padding:24px}
+  h1{font-size:44px!important}
+  .glass-hero{padding:48px 0 32px!important}
+}
+@media(max-width:768px){
+  .glass-hero{padding:40px 0 28px!important;border-radius:0 0 16px 16px}
+  h1{font-size:36px!important}
+  .card,.card-static,.glass-card{padding:20px!important}
+  .glass-card .glass-card,.card-static .card-static{padding:16px!important}
+  .glass-input{padding:14px 16px 14px 44px;font-size:14px}
+  .input-field{padding:14px 16px 14px 44px;font-size:14px}
+  .btn-primary{padding:12px 22px;font-size:14px}
+  .dl-grid{grid-template-columns:1fr 1fr}
+  .glass-btn{padding:12px 20px;font-size:14px}
+  .badge{font-size:12px;padding:5px 12px}
+  .stat-item{font-size:12px}
+  .btn-secondary{padding:8px 16px;font-size:13px}
+  .toast{min-width:unset;width:calc(100vw - 32px);max-width:calc(100vw - 32px)}
+  .loader-box{padding:36px 40px}
+  .loader-spinner{width:40px;height:40px}
+  .history-panel{width:100%;max-width:100vw}
+  .photo-tile .overlay button{width:32px;height:32px}
+  section{margin-top:56px!important;margin-bottom:36px!important}
+}
+@media(max-width:640px){
+  .glass-hero{padding:32px 0 24px!important}
+  h1{font-size:30px!important}
+  .glass-hero p{font-size:15px!important}
+  .card,.card-static,.glass-card{padding:16px!important}
+  .card .card,.card-static .card-static{padding:12px!important}
+  .glass-input{padding:14px 14px 14px 42px;font-size:14px}
+  .input-field{padding:14px 14px 14px 42px;font-size:14px}
+  .glass-input:focus{box-shadow:0 0 0 3px rgba(37,99,235,0.1),0 4px 20px rgba(37,99,235,0.1)}
+  .dl-grid{grid-template-columns:1fr;gap:10px}
+  .download-btn{padding:14px;font-size:13px}
+  .btn-primary{padding:12px 20px;font-size:14px;width:100%;justify-content:center}
+  .input-wrap .icon{left:14px;width:16px;height:16px}
+  .badge{font-size:11px;padding:4px 10px;gap:4px}
+  .badge svg{width:12px;height:12px}
+  .stat-item{font-size:11px;gap:4px}
+  .stat-item svg{width:10px;height:10px}
+  .toast-container{left:8px;right:8px;gap:8px}
+  .toast{min-width:unset;width:calc(100vw - 16px);max-width:calc(100vw - 16px);font-size:13px;padding:12px 16px}
+  .toast svg{width:16px;height:16px}
+  .loader-box{padding:28px 24px}
+  .loader-box p{font-size:14px}
+  .loader-spinner{width:36px;height:36px;margin-bottom:16px}
+  .history-panel{width:100vw}
+  .history-panel .glass-card{padding:16px}
+  .glass-btn{padding:10px 16px;font-size:13px;width:100%;justify-content:center}
+  .glass-morphism{padding:16px!important}
+  .photo-tile{border-radius:10px}
+  .lightbox-nav{width:36px;height:36px;font-size:16px}
+  .lightbox-close{width:36px;height:36px;border-radius:10px}
+  .blob{filter:blur(60px);opacity:0.15}
+  .blob:first-child{width:300px!important;height:300px!important}
+  section{margin-top:48px!important;margin-bottom:28px!important}
+  .example-btn{padding:5px 10px;font-size:11px!important}
+  .copy-btn{font-size:11px;padding:4px 8px}
+  .copy-btn svg{width:10px;height:10px}
+  footer{padding:16px 0}
+  footer p{font-size:11px}
+  .theme-toggle{width:36px;height:36px;border-radius:10px}
+  .logo-float{width:30px!important;height:30px!important}
+  .logo-float svg{width:15px!important;height:15px!important}
+  .video-preview{aspect-ratio:16/9!important}
+}
+@media(max-width:480px){
+  h1{font-size:26px!important}
+  .glass-hero{padding:24px 0 20px!important;border-radius:0 0 12px 12px}
+  .glass-hero .anim-glow{width:50px!important;height:50px!important;margin-bottom:16px!important}
+  .glass-hero .anim-glow svg{width:22px!important;height:22px!important}
+  .card,.card-static,.glass-card{padding:14px!important}
+  .card .card,.card-static .card-static{padding:10px!important}
+  .glass-input{padding:12px 12px 12px 38px;font-size:13px;border-radius:12px}
+  .input-field{padding:12px 12px 12px 38px;font-size:13px;border-radius:12px}
+  .input-wrap .icon{left:12px}
+  .btn-primary{padding:11px 16px;font-size:13px;border-radius:10px}
+  .btn-secondary{padding:7px 12px;font-size:12px;border-radius:10px}
+  .dl-grid{grid-template-columns:1fr;gap:8px}
+  .download-btn{padding:12px;font-size:12px;border-radius:10px;gap:8px}
+  .badge{font-size:10px;padding:3px 8px;border-radius:20px}
+  .badge svg{width:10px;height:10px}
+  .stat-item{font-size:10px}
+  .toast{font-size:12px;padding:10px 14px;border-radius:10px}
+  .loader-box{padding:20px 16px;border-radius:16px}
+  .loader-box p{font-size:13px}
+  .loader-spinner{width:32px;height:32px}
+  .glass-card{padding:16px!important;border-radius:16px}
+  .glass-card h3{font-size:15px!important}
+  .glass-card p{font-size:13px!important}
+  .glass-btn{padding:9px 12px;font-size:12px;border-radius:10px}
+  .lightbox-nav{width:32px;height:32px;font-size:14px}
+  .lightbox-close{width:32px;height:32px;border-radius:8px}
+  .photo-tile{border-radius:8px;aspect-ratio:1}
+  .blob{filter:blur(40px);opacity:0.1}
+  .blob:first-child{width:250px!important;height:250px!important}
+  section{margin-top:36px!important;margin-bottom:20px!important}
+  footer{padding:12px 0}
+  footer p{font-size:10px}
+  .theme-toggle{width:32px;height:32px;border-radius:8px}
+  .logo-float{width:28px!important;height:28px!important}
+  .logo-float svg{width:14px!important;height:14px!important}
+  .badge svg{width:10px;height:10px}
+  .input-wrap .icon{width:14px;height:14px}
+}
+@media(min-width:1440px){
+  main{max-width:1200px}
+  .card,.card-static,.glass-card{padding:32px}
+  h1{font-size:64px!important}
+  .glass-hero{padding:72px 0 56px!important}
+  .glass-card{padding:36px!important}
+}
+@media(min-width:2000px){
+  main{max-width:1300px}
+  h1{font-size:72px!important}
+  .card,.card-static,.glass-card{padding:40px}
+}
+@media(hover:none){
+  .card:hover{transform:none!important}
+  .card:hover{border-color:var(--border)}
+  .glass-card:hover{transform:none!important;border-color:rgba(37,99,235,0.12)}
+  .photo-tile:hover{transform:none}
+  .photo-tile:hover img{transform:none}
+  .btn-primary:hover{transform:none}
+  .btn-primary:active{transform:scale(0.97)}
+  .download-btn:hover{transform:none}
+  .download-btn:active{transform:scale(0.97)}
+  .glass-btn:hover{transform:none}
+  .glass-btn:active{transform:scale(0.97)}
+}
+@supports(-webkit-touch-callout:none){
+  .history-panel{width:100vw!important}
+  .toast{width:calc(100vw - 16px)!important}
+}
+.btn-primary{width:auto}
+@media(max-width:640px){
+  .btn-primary{width:100%;justify-content:center}
+  #fetchBtn{width:100%}
+  .dl-grid{grid-template-columns:1fr!important}
+  .download-btn{width:100%}
+  .glass-input{padding:14px 14px 14px 42px!important;font-size:14px!important}
+  .input-field{padding:14px 14px 14px 42px!important;font-size:14px!important}
+  .badge svg{width:12px!important;height:12px!important}
+  .stat-item svg{width:10px!important;height:10px!important}
+  .video-preview{aspect-ratio:16/9!important;width:100%!important}
+  .glass-card h3{font-size:15px!important}
+  .glass-card p{font-size:13px!important}
+  #urlInput{font-size:14px!important}
+}
+@media(max-width:480px){
+  .btn-primary{width:100%;justify-content:center;font-size:13px!important}
+  .dl-grid{grid-template-columns:1fr!important;gap:8px!important}
+  .download-btn{width:100%;font-size:12px!important;padding:12px!important}
+  #urlInput{font-size:13px!important}
+  .glass-input{font-size:13px!important}
+  .input-field{font-size:13px!important}
+  .video-preview{aspect-ratio:16/9!important;width:100%!important}
+  section{margin-top:36px!important;margin-bottom:20px!important}
+  .glass-hero{border-radius:0 0 12px 12px!important}
+}
+@media(min-width:1440px){
+  .btn-primary{width:auto}
+  .dl-grid{grid-template-columns:1fr 1fr 1fr!important}
+}
+video{max-width:100%;height:auto}
+img{max-width:100%;height:auto}
+svg{display:block}
+@media(hover:none){
+  .card:hover{transform:none!important}
+  .glass-card:hover{transform:none!important}
+  .btn-primary:hover{transform:none!important}
+  .btn-primary:active{transform:scale(0.97)!important}
+  .download-btn:hover{transform:none!important}
+  .download-btn:active{transform:scale(0.97)!important}
+  .glass-btn:hover{transform:none!important}
+  .glass-btn:active{transform:scale(0.97)!important}
+}
+@supports(-webkit-touch-callout:none){
+  .history-panel{width:100vw!important}
+  .toast{width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important}
+  .glass-input{font-size:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}
+}
 </style>
 </head>
 <body>
@@ -228,20 +419,20 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 30px var(--card) inset!important
   </div>
 </nav>
 
-<main style="max-width:1100px;margin:0 auto;padding:0 24px 80px">
+<main style="max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,24px) 80px;overflow-x:hidden;width:100%">
 
-<div class="glass-hero" style="text-align:center;padding:64px 0 48px;position:relative;overflow:hidden;border-radius:0 0 24px 24px">
-  <div class="anim-fade-up" style="margin-bottom:20px">
-    <div class="anim-blue-glow" style="width:68px;height:68px;border-radius:20px;background:linear-gradient(135deg,#2563EB,#0EA5E9);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;box-shadow:0 12px 40px rgba(37,99,235,0.3),0 0 60px rgba(37,99,235,0.15);animation:float 3s ease-in-out infinite;backdrop-filter:blur(10px);position:relative;border:1px solid rgba(255,255,255,0.2)">
-      <div style="position:absolute;inset:0;border-radius:20px;border:1px solid rgba(255,255,255,0.15)"></div>
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+<div class="glass-hero" style="text-align:center;padding:clamp(24px,5vw,48px) 0 clamp(20px,3vw,48px);position:relative;overflow:hidden;border-radius:0 0 clamp(16px,3vw,24px) clamp(16px,3vw,24px)">
+  <div class="anim-fade-up" style="margin-bottom:clamp(12px,2vw,20px)">
+    <div class="anim-blue-glow" style="width:clamp(48px,8vw,68px);height:clamp(48px,8vw,68px);border-radius:clamp(14px,2vw,20px);background:linear-gradient(135deg,#2563EB,#0EA5E9);display:flex;align-items:center;justify-content:center;margin:0 auto clamp(16px,2.5vw,24px);box-shadow:0 12px 40px rgba(37,99,235,0.3),0 0 60px rgba(37,99,235,0.15);animation:float 3s ease-in-out infinite;backdrop-filter:blur(10px);position:relative;border:1px solid rgba(255,255,255,0.2)">
+      <div style="position:absolute;inset:0;border-radius:clamp(12px,2vw,20px);border:1px solid rgba(255,255,255,0.15)"></div>
+      <svg width="clamp(20px,3vw,28px)" height="clamp(20px,3vw,28px)" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
     </div>
-    <h1 style="font-family:'Space Grotesk',sans-serif;font-size:56px;font-weight:700;letter-spacing:-0.03em;line-height:1;background:linear-gradient(135deg,var(--text) 25%,#2563EB 55%,#0EA5E9 80%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">TIKYDL</h1>
+    <h1 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,6vw,56px);font-weight:700;letter-spacing:-0.03em;line-height:1;background:linear-gradient(135deg,var(--text) 25%,#2563EB 55%,#0EA5E9 80%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">TIKYDL</h1>
   </div>
-  <p class="anim-fade-up stagger-1" style="font-size:18px;color:var(--text-secondary);max-width:480px;margin:0 auto;line-height:1.7">
+  <p class="anim-fade-up stagger-1" style="font-size:clamp(14px,2.5vw,18px);color:var(--text-secondary);max-width:480px;margin:0 auto;line-height:1.7">
     Download TikTok videos, photos, and music — no watermark, no login, unlimited. ✨
   </p>
-  <div class="anim-fade-up stagger-2" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:24px">
+  <div class="anim-fade-up stagger-2" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(6px,1.5vw,10px);margin-top:clamp(16px,2.5vw,24px)">
     <span class="badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Safe</span>
     <span class="badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 2 3 14 12 14 11 22"/></svg>Fast</span>
     <span class="badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>No Login</span>
@@ -250,12 +441,12 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 30px var(--card) inset!important
   </div>
 </div>
 
-<div class="card anim-fade-up stagger-3" style="padding:32px;position:relative;overflow:hidden" id="fetchSection">
-  <div style="position:absolute;top:-80px;right:-80px;width:240px;height:240px;border-radius:50%;background:rgba(37,99,235,0.04);pointer-events:none"></div>
+<div class="card anim-fade-up stagger-3" style="padding:clamp(16px,3vw,32px);position:relative;overflow:hidden" id="fetchSection">
+  <div style="position:absolute;top:-80px;right:-80px;width:clamp(160px,30vw,240px);height:clamp(160px,30vw,240px);border-radius:50%;background:rgba(37,99,235,0.04);pointer-events:none"></div>
   <div style="position:relative;z-index:1">
-    <h2 style="font-size:22px;font-weight:700;margin-bottom:4px;letter-spacing:-0.01em">Download content</h2>
-    <p style="font-size:14px;color:var(--text-secondary);margin-bottom:24px">Paste a TikTok link below to get started 💙</p>
-    <div style="display:flex;flex-direction:column;gap:12px">
+    <h2 style="font-size:clamp(16px,2.5vw,22px);font-weight:700;margin-bottom:4px;letter-spacing:-0.01em">Download content</h2>
+    <p style="font-size:clamp(12px,2vw,14px);color:var(--text-secondary);margin-bottom:clamp(16px,2.5vw,24px)">Paste a TikTok link below to get started 💙</p>
+    <div style="display:flex;flex-direction:column;gap:clamp(8px,1.5vw,12px)">
       <div class="input-wrap">
         <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
         <input id="urlInput" class="glass-input" type="url" placeholder="Paste TikTok link here..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
@@ -293,31 +484,31 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 30px var(--card) inset!important
   <p style="font-size:14px;color:var(--text-tertiary);max-width:400px;margin:0 auto">Paste a TikTok URL above and click Fetch. Supports videos, photo slideshows, and music 💙</p>
 </div>
 
-<section style="margin-top:80px">
-  <div style="text-align:center;margin-bottom:40px" class="anim-fade-up">
-    <h2 style="font-size:28px;font-weight:800;letter-spacing:-0.02em;background:linear-gradient(135deg,var(--text) 30%,#2563EB 60%,#0EA5E9 85%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Why choose TIKYDL?</h2>
-    <p style="font-size:14px;color:var(--text-secondary);margin-top:8px">Everything you need to save TikTok content ✨</p>
+<section style="margin-top:clamp(48px,8vw,80px)">
+  <div style="text-align:center;margin-bottom:clamp(24px,4vw,40px)" class="anim-fade-up">
+    <h2 style="font-size:clamp(18px,3vw,28px);font-weight:800;letter-spacing:-0.02em;background:linear-gradient(135deg,var(--text) 30%,#2563EB 60%,#0EA5E9 85%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Why choose TIKYDL?</h2>
+    <p style="font-size:clamp(12px,2vw,14px);color:var(--text-secondary);margin-top:8px">Everything you need to save TikTok content ✨</p>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
-    <div class="card anim-fade-up stagger-1" style="padding:28px">
-      <div style="width:44px;height:44px;border-radius:14px;background:var(--accent-bg);display:flex;align-items:center;justify-content:center;margin-bottom:16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0891B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
-      <h3 style="font-size:15px;font-weight:600;margin-bottom:6px">No Watermark</h3>
-      <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">Download videos in pristine HD without any watermark — clean, original quality preserved.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(200px,40vw,240px),1fr),1fr);gap:16px">
+    <div class="card anim-fade-up stagger-1" style="padding:clamp(16px,3vw,28px)">
+      <div style="width:clamp(36px,5vw,44px);height:clamp(36px,5vw,44px);border-radius:14px;background:var(--accent-bg);display:flex;align-items:center;justify-content:center;margin-bottom:16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0891B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+      <h3 style="font-size:clamp(13px,2vw,15px);font-weight:600;margin-bottom:6px">No Watermark</h3>
+      <p style="font-size:clamp(11px,1.8vw,13px);color:var(--text-secondary);line-height:1.6">Download videos in pristine HD without any watermark — clean, original quality preserved.</p>
     </div>
-    <div class="card anim-fade-up stagger-2" style="padding:28px">
-      <div style="width:44px;height:44px;border-radius:14px;background:var(--brand-bg);display:flex;align-items:center;justify-content:center;margin-bottom:16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
-      <h3 style="font-size:15px;font-weight:600;margin-bottom:6px">Photo Support</h3>
-      <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">Download photo slideshows individually or grab the entire set in full resolution.</p>
+    <div class="card anim-fade-up stagger-2" style="padding:clamp(16px,3vw,28px)">
+      <div style="width:clamp(36px,5vw,44px);height:clamp(36px,5vw,44px);border-radius:14px;background:var(--brand-bg);display:flex;align-items:center;justify-content:center;margin-bottom:16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+      <h3 style="font-size:clamp(13px,2vw,15px);font-weight:600;margin-bottom:6px">Photo Support</h3>
+      <p style="font-size:clamp(11px,1.8vw,13px);color:var(--text-secondary);line-height:1.6">Download photo slideshows individually or grab the entire set in full resolution.</p>
     </div>
-    <div class="card anim-fade-up stagger-3" style="padding:28px">
-      <div style="width:44px;height:44px;border-radius:14px;background:var(--warn-bg);display:flex;align-items:center;justify-content:center;margin-bottom:16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
-      <h3 style="font-size:15px;font-weight:600;margin-bottom:6px">Music Extraction</h3>
-      <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">Extract and save audio from any TikTok video directly as high-quality MP3.</p>
+    <div class="card anim-fade-up stagger-3" style="padding:clamp(16px,3vw,28px)">
+      <div style="width:clamp(36px,5vw,44px);height:clamp(36px,5vw,44px);border-radius:14px;background:var(--warn-bg);display:flex;align-items:center;justify-content:center;margin-bottom:16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+      <h3 style="font-size:clamp(13px,2vw,15px);font-weight:600;margin-bottom:6px">Music Extraction</h3>
+      <p style="font-size:clamp(11px,1.8vw,13px);color:var(--text-secondary);line-height:1.6">Extract and save audio from any TikTok video directly as high-quality MP3.</p>
     </div>
-    <div class="card anim-fade-up stagger-4" style="padding:28px">
-      <div style="width:44px;height:44px;border-radius:14px;background:var(--danger-bg);display:flex;align-items:center;justify-content:center;margin-bottom:16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
-      <h3 style="font-size:15px;font-weight:600;margin-bottom:6px">HD Quality</h3>
-      <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">Every video gets processed at the highest available quality for the best possible experience.</p>
+    <div class="card anim-fade-up stagger-4" style="padding:clamp(16px,3vw,28px)">
+      <div style="width:clamp(36px,5vw,44px);height:clamp(36px,5vw,44px);border-radius:14px;background:var(--danger-bg);display:flex;align-items:center;justify-content:center;margin-bottom:16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+      <h3 style="font-size:clamp(13px,2vw,15px);font-weight:600;margin-bottom:6px">HD Quality</h3>
+      <p style="font-size:clamp(11px,1.8vw,13px);color:var(--text-secondary);line-height:1.6">Every video gets processed at the highest available quality for the best possible experience.</p>
     </div>
   </div>
 </section>
@@ -332,50 +523,50 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 30px var(--card) inset!important
     <h2 style="font-size:28px;font-weight:800;letter-spacing:-0.02em;background:linear-gradient(135deg,var(--text) 30%,#2563EB 60%,#0EA5E9 85%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">How it works</h2>
     <p style="font-size:15px;color:var(--text-secondary);margin-top:8px;max-width:400px;margin-left:auto;margin-right:auto">Three simple steps, no account needed — just paste and go</p>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;position:relative">
-    <div class="glass-card shimmer-border anim-fade-up stagger-1" style="padding:32px 28px;text-align:center">
-      <div style="width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,rgba(37,99,235,0.3),rgba(29,78,216,0.2));display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-weight:800;font-size:22px;color:#fff;box-shadow:0 8px 24px rgba(37,99,235,0.2);backdrop-filter:blur(10px);position:relative;border:1px solid rgba(255,255,255,0.15)">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(220px,45vw,260px),1fr),1fr);gap:clamp(16px,3vw,24px);position:relative">
+    <div class="glass-card shimmer-border anim-fade-up stagger-1" style="padding:clamp(20px,3vw,32px) clamp(16px,2.5vw,28px);text-align:center">
+      <div style="width:clamp(44px,7vw,56px);height:clamp(44px,7vw,56px);border-radius:18px;background:linear-gradient(135deg,rgba(37,99,235,0.3),rgba(29,78,216,0.2));display:flex;align-items:center;justify-content:center;margin:0 auto clamp(16px,2.5vw,20px);font-weight:800;font-size:clamp(18px,3vw,22px);color:#fff;box-shadow:0 8px 24px rgba(37,99,235,0.2);backdrop-filter:blur(10px);position:relative;border:1px solid rgba(255,255,255,0.15)">
+        <svg width="clamp(18px,3vw,24px)" height="clamp(18px,3vw,24px)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
       </div>
-      <h3 style="font-size:17px;font-weight:700;margin-bottom:8px;letter-spacing:-0.01em">Paste the link</h3>
-      <p style="font-size:14px;color:var(--text-secondary);line-height:1.7">Copy any TikTok URL and drop it into the input field above. Support for short links and full URLs.</p>
-      <div style="margin-top:16px;padding:8px 16px;border-radius:10px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.1);font-size:12px;color:#1D4ED8;font-weight:500;display:inline-block;backdrop-filter:blur(10px)">Step 1</div>
+      <h3 style="font-size:clamp(14px,2.5vw,17px);font-weight:700;margin-bottom:8px;letter-spacing:-0.01em">Paste the link</h3>
+      <p style="font-size:clamp(12px,2vw,14px);color:var(--text-secondary);line-height:1.7">Copy any TikTok URL and drop it into the input field above. Support for short links and full URLs.</p>
+      <div style="margin-top:clamp(12px,2vw,16px);padding:8px 16px;border-radius:10px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.1);font-size:12px;color:#1D4ED8;font-weight:500;display:inline-block;backdrop-filter:blur(10px)">Step 1</div>
     </div>
-    <div class="glass-card shimmer-border anim-fade-up stagger-2" style="padding:32px 28px;text-align:center">
-      <div style="width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,rgba(37,99,235,0.3),rgba(29,78,216,0.2));display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-weight:800;font-size:22px;color:#fff;box-shadow:0 8px 24px rgba(37,99,235,0.2);backdrop-filter:blur(10px);position:relative;border:1px solid rgba(255,255,255,0.15)">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    <div class="glass-card shimmer-border anim-fade-up stagger-2" style="padding:clamp(20px,3vw,32px) clamp(16px,2.5vw,28px);text-align:center">
+      <div style="width:clamp(44px,7vw,56px);height:clamp(44px,7vw,56px);border-radius:18px;background:linear-gradient(135deg,rgba(37,99,235,0.3),rgba(29,78,216,0.2));display:flex;align-items:center;justify-content:center;margin:0 auto clamp(16px,2.5vw,20px);font-weight:800;font-size:clamp(18px,3vw,22px);color:#fff;box-shadow:0 8px 24px rgba(37,99,235,0.2);backdrop-filter:blur(10px);position:relative;border:1px solid rgba(255,255,255,0.15)">
+        <svg width="clamp(18px,3vw,24px)" height="clamp(18px,3vw,24px)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       </div>
-      <h3 style="font-size:17px;font-weight:700;margin-bottom:8px;letter-spacing:-0.01em">Fetch & preview</h3>
-      <p style="font-size:14px;color:var(--text-secondary);line-height:1.7">Hit Fetch to retrieve full media details. Preview the video, photos, or music before you commit.</p>
-      <div style="margin-top:16px;padding:8px 16px;border-radius:10px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.1);font-size:12px;color:#1D4ED8;font-weight:500;display:inline-block;backdrop-filter:blur(10px)">Step 2</div>
+      <h3 style="font-size:clamp(14px,2.5vw,17px);font-weight:700;margin-bottom:8px;letter-spacing:-0.01em">Fetch & preview</h3>
+      <p style="font-size:clamp(12px,2vw,14px);color:var(--text-secondary);line-height:1.7">Hit Fetch to retrieve full media details. Preview the video, photos, or music before you commit.</p>
+      <div style="margin-top:clamp(12px,2vw,16px);padding:8px 16px;border-radius:10px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.1);font-size:12px;color:#1D4ED8;font-weight:500;display:inline-block;backdrop-filter:blur(10px)">Step 2</div>
     </div>
-    <div class="glass-card shimmer-border anim-fade-up stagger-3" style="padding:32px 28px;text-align:center">
-      <div style="width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,rgba(37,99,235,0.3),rgba(29,78,216,0.2));display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-weight:800;font-size:22px;color:#fff;box-shadow:0 8px 24px rgba(37,99,235,0.2);backdrop-filter:blur(10px);position:relative;border:1px solid rgba(255,255,255,0.15)">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg>
+    <div class="glass-card shimmer-border anim-fade-up stagger-3" style="padding:clamp(20px,3vw,32px) clamp(16px,2.5vw,28px);text-align:center">
+      <div style="width:clamp(44px,7vw,56px);height:clamp(44px,7vw,56px);border-radius:18px;background:linear-gradient(135deg,rgba(37,99,235,0.3),rgba(29,78,216,0.2));display:flex;align-items:center;justify-content:center;margin:0 auto clamp(16px,2.5vw,20px);font-weight:800;font-size:clamp(18px,3vw,22px);color:#fff;box-shadow:0 8px 24px rgba(37,99,235,0.2);backdrop-filter:blur(10px);position:relative;border:1px solid rgba(255,255,255,0.15)">
+        <svg width="clamp(18px,3vw,24px)" height="clamp(18px,3vw,24px)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg>
       </div>
-      <h3 style="font-size:17px;font-weight:700;margin-bottom:8px;letter-spacing:-0.01em">Download instantly</h3>
-      <p style="font-size:14px;color:var(--text-secondary);line-height:1.7">Choose your format — no watermark, with watermark, music, or photos. Download at the highest quality.</p>
-      <div style="margin-top:16px;padding:8px 16px;border-radius:10px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.1);font-size:12px;color:#1D4ED8;font-weight:500;display:inline-block;backdrop-filter:blur(10px)">Step 3</div>
+      <h3 style="font-size:clamp(14px,2.5vw,17px);font-weight:700;margin-bottom:8px;letter-spacing:-0.01em">Download instantly</h3>
+      <p style="font-size:clamp(12px,2vw,14px);color:var(--text-secondary);line-height:1.7">Choose your format — no watermark, with watermark, music, or photos. Download at the highest quality.</p>
+      <div style="margin-top:clamp(12px,2vw,16px);padding:8px 16px;border-radius:10px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.1);font-size:12px;color:#1D4ED8;font-weight:500;display:inline-block;backdrop-filter:blur(10px)">Step 3</div>
     </div>
   </div>
-  <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-top:40px;opacity:0.4">
-    <div style="height:2px;width:60px;background:linear-gradient(90deg,#2563EB,transparent);border-radius:2px"></div>
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-    <div style="height:2px;width:60px;background:linear-gradient(90deg,transparent,#2563EB);border-radius:2px"></div>
+  <div style="display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.5vw,12px);margin-top:clamp(24px,3vw,40px);opacity:0.4">
+    <div style="height:2px;width:clamp(30px,5vw,60px);background:linear-gradient(90deg,#2563EB,transparent);border-radius:2px"></div>
+    <svg width="clamp(12px,2vw,16px)" height="clamp(12px,2vw,16px)" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    <div style="height:2px;width:clamp(30px,5vw,60px);background:linear-gradient(90deg,transparent,#2563EB);border-radius:2px"></div>
   </div>
 </section>
 
-<section style="margin-top:64px;margin-bottom:48px;text-align:center">
-  <div class="anim-fade-up" style="display:inline-flex;align-items:center;justify-content:center;gap:0;background:linear-gradient(135deg,rgba(37,99,235,0.06),rgba(14,165,233,0.06));border:1px solid rgba(37,99,235,0.1);border-radius:24px;padding:32px 48px;backdrop-filter:blur(16px);position:relative;overflow:hidden">
+<section style="margin-top:clamp(32px,5vw,64px);margin-bottom:clamp(24px,4vw,48px);text-align:center">
+  <div class="anim-fade-up" style="display:inline-flex;align-items:center;justify-content:center;gap:0;background:linear-gradient(135deg,rgba(37,99,235,0.06),rgba(14,165,233,0.06));border:1px solid rgba(37,99,235,0.1);border-radius:clamp(16px,3vw,24px);padding:clamp(20px,3vw,32px) clamp(16px,4vw,48px);backdrop-filter:blur(16px);position:relative;overflow:hidden;width:100%;box-sizing:border-box">
     <div style="position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:conic-gradient(from 0deg,transparent,rgba(37,99,235,0.03),transparent,rgba(14,165,233,0.02),transparent);animation:glassRotate 10s linear infinite;opacity:0.5"></div>
-    <div style="position:relative;z-index:1">
-      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:8px">Created with ❤️ by</p>
-      <div style="display:flex;align-items:center;gap:12px;justify-content:center">
-        <span style="font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:22px;background:linear-gradient(135deg,#2563EB,#0EA5E9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Marjhun</span>
-        <span style="font-size:20px;color:var(--text-tertiary)">&</span>
-        <span style="font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:22px;background:linear-gradient(135deg,#0EA5E9,#2563EB);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Saysey</span>
+    <div style="position:relative;z-index:1;flex-wrap:wrap">
+      <p style="font-size:clamp(12px,2vw,14px);color:var(--text-secondary);margin-bottom:8px">Created with ❤️ by</p>
+      <div style="display:flex;align-items:center;gap:clamp(8px,2vw,12px);justify-content:center;flex-wrap:wrap">
+        <span style="font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:clamp(16px,3vw,22px);background:linear-gradient(135deg,#2563EB,#0EA5E9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Marjhun</span>
+        <span style="font-size:clamp(14px,2vw,20px);color:var(--text-tertiary)">&</span>
+        <span style="font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:clamp(16px,3vw,22px);background:linear-gradient(135deg,#0EA5E9,#2563EB);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Saysey</span>
       </div>
-      <p style="font-size:12px;color:var(--text-tertiary);margin-top:8px">2025 · TikTok Downloader</p>
+      <p style="font-size:clamp(10px,1.5vw,12px);color:var(--text-tertiary);margin-top:8px">2025 · TikTok Downloader</p>
     </div>
   </div>
 </section>

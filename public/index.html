@@ -1,22 +1,44 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="blue">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TIKYDL — Download TikTok Videos No Watermark</title>
 <meta name="description" content="Download TikTok videos without watermark, photos, and music — free, no login, unlimited.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236C63FF'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/><polyline points='7 10 12 15 17 10'/><line x1='12' y1='15' x2='12' y2='3'/></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232563EB'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/><polyline points='7 10 12 15 17 10'/><line x1='12' y1='15' x2='12' y2='3'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={darkMode:'class',theme:{extend:{colors:{brand:'#6C63FF','brand-dark':'#5A52D5','brand-light':'#8B85FF',accent:'#00C9A7',warn:'#FF9F43',danger:'#ef4444'}}}}}</script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{colors:{brand:'#2563EB','brand-dark':'#1D4ED8','brand-light':'#60A5FA',accent:'#0EA5E9',warn:'#F59E0B',danger:'#EF4444'}}}}</script>
 <script src="https://unpkg.com/lucide@latest"></script>
 <style>
-:root{--bg:#08080f;--bg-alt:#0d0d1a;--card:rgba(19,19,31,0.7);--card-hover:rgba(26,26,46,0.8);--text:#e8e8ed;--text-secondary:rgba(255,255,255,0.45);--text-tertiary:rgba(255,255,255,0.25);--border:rgba(255,255,255,0.08);--border-hover:rgba(255,255,255,0.12);--input-bg:rgba(255,255,255,0.04);--input-border:rgba(255,255,255,0.08);--overlay:rgba(8,8,15,0.7);--shadow:rgba(0,0,0,0.4);--brand-bg:rgba(108,99,255,0.12);--accent-bg:rgba(0,201,167,0.12);--warn-bg:rgba(255,159,67,0.12);--danger-bg:rgba(239,68,68,0.12);--glass-border:rgba(255,255,255,0.06);--glass-shadow:0 8px 32px rgba(0,0,0,0.3)}
-[data-theme="light"]{--bg:#f0f0f2;--bg-alt:#e8e8ec;--card:rgba(255,255,255,0.7);--card-hover:rgba(255,255,255,0.85);--text:#1d1d1f;--text-secondary:rgba(0,0,0,0.5);--text-tertiary:rgba(0,0,0,0.3);--border:rgba(0,0,0,0.08);--border-hover:rgba(0,0,0,0.12);--input-bg:rgba(0,0,0,0.03);--input-border:rgba(0,0,0,0.08);--overlay:rgba(240,240,242,0.8);--shadow:rgba(0,0,0,0.08);--brand-bg:rgba(108,99,255,0.1);--accent-bg:rgba(0,201,167,0.1);--warn-bg:rgba(255,159,67,0.1);--danger-bg:rgba(239,68,68,0.1);--glass-border:rgba(255,255,255,0.5);--glass-shadow:0 8px 32px rgba(0,0,0,0.06)}
+:root{--bg:#F0F7FF;--bg-alt:#E8F0FE;--card:rgba(200,230,255,0.55);--card-hover:rgba(220,240,255,0.65);--text:#0F172A;--text-secondary:rgba(15,23,42,0.6);--text-tertiary:rgba(15,23,42,0.35);--border:rgba(37,99,235,0.12);--border-hover:rgba(37,99,235,0.22);--input-bg:rgba(230,245,255,0.7);--input-border:rgba(37,99,235,0.15);--overlay:rgba(240,247,255,0.9);--shadow:0 8px 32px rgba(37,99,235,0.1);--brand-bg:rgba(37,99,235,0.06);--accent-bg:rgba(14,165,233,0.1);--warn-bg:rgba(245,158,11,0.1);--danger-bg:rgba(239,68,68,0.08);--glass-border:rgba(37,99,235,0.2);--glass-shadow:0 8px 32px rgba(37,99,235,0.08)}
+[data-theme="dark"]{--bg:#0A0E1A;--bg-alt:#111827;--card:rgba(20,30,60,0.6);--card-hover:rgba(30,40,80,0.7);--text:#F1F5F9;--text-secondary:rgba(241,245,249,0.6);--text-tertiary:rgba(241,245,249,0.35);--border:rgba(59,130,246,0.2);--border-hover:rgba(96,165,250,0.3);--input-bg:rgba(20,30,60,0.5);--input-border:rgba(59,130,246,0.2);--overlay:rgba(10,14,26,0.9);--shadow:0 8px 32px rgba(37,99,235,0.2);--brand-bg:rgba(37,99,235,0.15);--accent-bg:rgba(14,165,233,0.12);--warn-bg:rgba(245,158,11,0.1);--danger-bg:rgba(239,68,68,0.1);--glass-border:rgba(59,130,246,0.2);--glass-shadow:0 8px 32px rgba(37,99,235,0.15)}
+[data-theme="dark"] .glass-nav{background:rgba(10,14,26,0.75)!important;border-bottom:1px solid rgba(59,130,246,0.15)}
+[data-theme="dark"] .glass-hero{background:radial-gradient(ellipse at 30% 50%,rgba(37,99,235,0.06),transparent 60%),radial-gradient(ellipse at 70% 30%,rgba(14,165,233,0.06),transparent 60%),#0A0E1A!important}
+[data-theme="dark"] .glass-input{background:rgba(20,30,60,0.5)!important;border:1px solid rgba(59,130,246,0.2)}
+[data-theme="dark"] .glass-input:focus{background:rgba(37,99,235,0.1)!important;box-shadow:0 0 0 4px rgba(59,130,246,0.12),0 8px 30px rgba(59,130,246,0.1)}
+[data-theme="dark"] .glass-btn{background:linear-gradient(135deg,rgba(37,99,235,0.25),rgba(29,78,216,0.15));color:#93C5FD}
+[data-theme="dark"] .glass-btn:hover{background:linear-gradient(135deg,rgba(37,99,235,0.4),rgba(29,78,216,0.3));box-shadow:0 8px 30px rgba(37,99,235,0.25)}
+[data-theme="dark"] .glass-card::after{background:linear-gradient(135deg,rgba(255,255,255,0.05),transparent 50%)}
+[data-theme="dark"] .badge{background:rgba(37,99,235,0.12);border:1px solid rgba(59,130,246,0.2);color:#93C5FD}
+[data-theme="dark"] .btn-secondary:hover{background:rgba(37,99,235,0.1);border-color:rgba(59,130,246,0.2)}
+[data-theme="dark"] .glass-morphism{background:rgba(20,30,60,0.45);border:1px solid rgba(59,130,246,0.15)}
+[data-theme="dark"] .glass-card{background:linear-gradient(135deg,rgba(20,30,60,0.6),rgba(30,40,80,0.4));border:1px solid rgba(59,130,246,0.12)}
+[data-theme="dark"] .card-static{background:rgba(20,30,60,0.5);border:1px solid rgba(59,130,246,0.12)}
+[data-theme="dark"] .glass-card:hover{border-color:rgba(59,130,246,0.2);box-shadow:0 12px 48px rgba(37,99,235,0.15),0 0 40px rgba(37,99,235,0.08)}
+[data-theme="dark"] .loader-box{background:rgba(20,30,60,0.6);border:1px solid rgba(59,130,246,0.15)}
+[data-theme="dark"] .theme-toggle{background:rgba(20,30,60,0.5);border:1px solid rgba(59,130,246,0.15)}
+[data-theme="dark"] .theme-toggle:hover{background:rgba(37,99,235,0.08);border-color:rgba(59,130,246,0.2)}
+[data-theme="dark"] .input-field:focus{background:rgba(37,99,235,0.08)!important;box-shadow:0 0 0 4px rgba(59,130,246,0.1),0 8px 30px rgba(59,130,246,0.1)}
+[data-theme="dark"] .copy-btn{background:rgba(20,30,60,0.5);border:1px solid rgba(59,130,246,0.15)}
+[data-theme="dark"] .copy-btn:hover{background:rgba(37,99,235,0.08);border-color:rgba(59,130,246,0.2)}
+[data-theme="dark"] .example-btn:hover{background:rgba(37,99,235,0.06)}
+[data-theme="dark"] .glass-card .glass-card{background:linear-gradient(135deg,rgba(20,30,60,0.6),rgba(30,40,80,0.4))}
+[data-theme="dark"] .download-btn{color:#fff}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;transition:background 0.3s,color 0.3s}
-::selection{background:rgba(108,99,255,0.3);color:#fff}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;transition:background 0.5s,color 0.5s}
+::selection{background:rgba(37,99,235,0.25);color:#fff}
 ::-webkit-scrollbar{width:5px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
@@ -35,7 +57,8 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 30px var(--card) inset!important
 @keyframes slideInRight{from{transform:translateX(100%)}to{transform:translateX(0)}}
 @keyframes slideOutRight{from{transform:translateX(0)}to{transform:translateX(100%)}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(108,99,255,0.1)}50%{box-shadow:0 0 40px rgba(108,99,255,0.2)}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(37,99,235,0.15)}50%{box-shadow:0 0 40px rgba(37,99,235,0.3)}}
+@keyframes blueGlow{0%,100%{box-shadow:0 0 20px rgba(37,99,235,0.15),0 0 60px rgba(14,165,233,0.08)}50%{box-shadow:0 0 30px rgba(37,99,235,0.25),0 0 80px rgba(14,165,233,0.15)}}
 .anim-fade-up{animation:fadeUp 0.5s cubic-bezier(0.16,1,0.3,1) forwards}
 .anim-fade-in{animation:fadeIn 0.4s ease forwards}
 .anim-scale-in{animation:scaleIn 0.35s cubic-bezier(0.16,1,0.3,1) forwards}
@@ -44,53 +67,54 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 30px var(--card) inset!important
 .anim-pulse{animation:pulse 2s ease-in-out infinite}
 .anim-float{animation:float 3s ease-in-out infinite}
 .anim-glow{animation:glow 2s ease-in-out infinite}
+.anim-blue-glow{animation:blueGlow 2s ease-in-out infinite}
 .shimmer{background:linear-gradient(90deg,var(--input-bg) 25%,var(--border) 50%,var(--input-bg) 75%);background-size:200% 100%;animation:shimmer 2s infinite}
 .stagger-1{animation-delay:0.05s}.stagger-2{animation-delay:0.1s}.stagger-3{animation-delay:0.15s}.stagger-4{animation-delay:0.2s}.stagger-5{animation-delay:0.25s}
-.bg-radial{background:radial-gradient(ellipse at 50% -20%,rgba(108,99,255,0.1),transparent 70%)}
-.bg-radial-bottom{background:radial-gradient(ellipse at 50% 120%,rgba(0,201,167,0.06),transparent 70%)}
-.glass{background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
-.card{background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--glass-border);border-radius:16px;transition:border-color 0.3s,box-shadow 0.3s,transform 0.3s;box-shadow:var(--glass-shadow)}
-.card:hover{border-color:var(--border-hover);box-shadow:0 12px 40px var(--shadow);transform:translateY(-2px)}
-.card-sm{background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--glass-border);border-radius:12px;box-shadow:var(--glass-shadow)}
-.card-static{background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--glass-border);border-radius:16px;box-shadow:var(--glass-shadow)}
-.btn-primary{background:linear-gradient(135deg,#6C63FF,#5A52D5);color:#fff;font-weight:600;border-radius:10px;padding:12px 28px;transition:all 0.25s cubic-bezier(0.16,1,0.3,1);position:relative;overflow:hidden;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(108,99,255,0.3)}
+.bg-radial{background:radial-gradient(ellipse at 50% -20%,rgba(37,99,235,0.08),transparent 70%)}
+.bg-radial-bottom{background:radial-gradient(ellipse at 50% 120%,rgba(14,165,233,0.06),transparent 70%)}
+.glass{background:var(--card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
+.card{background:var(--card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:20px;transition:border-color 0.3s,box-shadow 0.3s,transform 0.3s;box-shadow:var(--glass-shadow);padding:28px}
+.card:hover{border-color:var(--border-hover);box-shadow:0 12px 40px rgba(37,99,235,0.12),0 0 60px rgba(14,165,233,0.06);transform:translateY(-2px)}
+.card-sm{background:var(--card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:14px;box-shadow:var(--glass-shadow)}
+.card-static{background:var(--card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:20px;box-shadow:var(--glass-shadow);padding:24px}
+.btn-primary{background:linear-gradient(135deg,#2563EB,#1D4ED8);color:#fff;font-weight:600;border-radius:12px;padding:14px 28px;transition:all 0.25s cubic-bezier(0.16,1,0.3,1);position:relative;overflow:hidden;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 20px rgba(37,99,235,0.3)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(37,99,235,0.4)}
 .btn-primary:active{transform:translateY(0) scale(0.98)}
 .btn-primary:disabled{opacity:0.4;cursor:not-allowed;transform:none;box-shadow:none}
-.btn-secondary{background:var(--input-bg);color:var(--text);font-weight:500;border-radius:10px;padding:10px 20px;border:1px solid var(--border);cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px;font-size:14px}
-.btn-secondary:hover{background:var(--border);border-color:var(--border-hover)}
-.btn-ghost{background:transparent;color:var(--text-secondary);border:none;cursor:pointer;padding:8px;border-radius:8px;transition:all 0.2s;display:flex;align-items:center;justify-content:center}
+.btn-secondary{background:var(--input-bg);color:var(--text);font-weight:500;border-radius:12px;padding:10px 20px;border:1px solid var(--border);cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.btn-secondary:hover{background:rgba(37,99,235,0.06);border-color:rgba(37,99,235,0.2)}
+.btn-ghost{background:transparent;color:var(--text-secondary);border:none;cursor:pointer;padding:8px;border-radius:10px;transition:all 0.2s;display:flex;align-items:center;justify-content:center}
 .btn-ghost:hover{background:var(--input-bg);color:var(--text)}
-.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:500;background:var(--input-bg);border:1px solid var(--border);color:var(--text-secondary)}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:24px;font-size:13px;font-weight:500;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.12);color:#1D4ED8}
 .input-wrap{position:relative;flex:1}
-.input-wrap .icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--text-tertiary);pointer-events:none;transition:color 0.3s;z-index:1}
-.input-wrap:focus-within .icon{color:#6C63FF}
-.input-field{width:100%;padding:14px 16px 14px 48px;border-radius:10px;background:var(--input-bg);border:1px solid var(--input-border);color:var(--text);font-size:15px;outline:none;transition:all 0.3s}
+.input-wrap .icon{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--text-tertiary);pointer-events:none;transition:color 0.3s;z-index:1}
+.input-wrap:focus-within .icon{color:#2563EB}
+.input-field{width:100%;padding:16px 18px 16px 52px;border-radius:14px;background:var(--input-bg);border:1px solid var(--input-border);color:var(--text);font-size:16px;outline:none;transition:all 0.35s cubic-bezier(0.16,1,0.3,1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .input-field::placeholder{color:var(--text-tertiary)}
-.input-field:focus{border-color:#6C63FF;background:var(--brand-bg);box-shadow:0 0 0 4px rgba(108,99,255,0.08)}
+.input-field:focus{border-color:rgba(37,99,235,0.4);background:rgba(37,99,235,0.06);box-shadow:0 0 0 4px rgba(37,99,235,0.1),0 8px 30px rgba(37,99,235,0.1)}
 .stat-item{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-secondary)}
 .toast-container{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:10px;pointer-events:none}
-.toast{pointer-events:auto;padding:14px 20px;border-radius:12px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;min-width:300px;max-width:420px;animation:toastIn 0.35s cubic-bezier(0.16,1,0.3,1) forwards;background:var(--card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
+.toast{pointer-events:auto;padding:14px 20px;border-radius:14px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;min-width:300px;max-width:420px;animation:toastIn 0.35s cubic-bezier(0.16,1,0.3,1) forwards;background:var(--card);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
 .toast.leaving{animation:toastOut 0.3s ease forwards}
-.toast.success{color:#00C9A7}
-.toast.error{color:#ef4444}
-.toast.info{color:#6C63FF}
-.photo-tile{position:relative;border-radius:10px;overflow:hidden;cursor:pointer;background:var(--bg-alt);aspect-ratio:1;transition:transform 0.3s}
+.toast.success{color:#0891B2}
+.toast.error{color:#EF4444}
+.toast.info{color:#2563EB}
+.photo-tile{position:relative;border-radius:14px;overflow:hidden;cursor:pointer;background:var(--bg-alt);aspect-ratio:1;transition:transform 0.3s}
 .photo-tile:hover{transform:scale(1.02)}
 .photo-tile img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s}
 .photo-tile:hover img{transform:scale(1.05)}
-.photo-tile .overlay{position:absolute;inset:0;background:rgba(0,0,0,0.5);opacity:0;transition:opacity 0.3s;display:flex;align-items:center;justify-content:center;gap:8px}
+.photo-tile .overlay{position:absolute;inset:0;background:rgba(37,99,235,0.3);opacity:0;transition:opacity 0.3s;display:flex;align-items:center;justify-content:center;gap:8px;backdrop-filter:blur(4px)}
 .photo-tile:hover .overlay{opacity:1}
-.photo-tile .overlay button{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.15);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s;backdrop-filter:blur(4px)}
-.photo-tile .overlay button:hover{background:rgba(255,255,255,0.25)}
-.loader-overlay{position:fixed;inset:0;background:var(--overlay);backdrop-filter:blur(12px);z-index:9998;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.photo-tile .overlay button{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.25);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s;backdrop-filter:blur(4px)}
+.photo-tile .overlay button:hover{background:rgba(255,255,255,0.4)}
+.loader-overlay{position:fixed;inset:0;background:var(--overlay);backdrop-filter:blur(16px);z-index:9998;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s}
 .loader-overlay.active{opacity:1;pointer-events:auto}
-.loader-box{background:var(--card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:20px;padding:44px 52px;text-align:center;transform:scale(0.9);transition:transform 0.3s cubic-bezier(0.16,1,0.3,1);box-shadow:var(--glass-shadow)}
+.loader-box{background:var(--card);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--glass-border);border-radius:24px;padding:48px 56px;text-align:center;transform:scale(0.9);transition:transform 0.3s cubic-bezier(0.16,1,0.3,1);box-shadow:var(--glass-shadow)}
 .loader-overlay.active .loader-box{transform:scale(1)}
-.loader-spinner{width:44px;height:44px;border-radius:50%;border:3px solid var(--border);border-top-color:#6C63FF;animation:spin 0.8s linear infinite;margin:0 auto 20px}
-.history-panel{position:fixed;top:0;right:0;width:380px;height:100vh;background:var(--card);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-left:1px solid var(--glass-border);z-index:200;transform:translateX(100%);transition:transform 0.35s cubic-bezier(0.16,1,0.3,1);overflow-y:auto;box-shadow:-10px 0 40px var(--shadow)}
+.loader-spinner{width:48px;height:48px;border-radius:50%;border:3px solid var(--border);border-top-color:#2563EB;animation:spin 0.8s linear infinite;margin:0 auto 20px}
+.history-panel{position:fixed;top:0;right:0;width:380px;height:100vh;background:var(--card);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-left:1px solid var(--glass-border);z-index:200;transform:translateX(100%);transition:transform 0.35s cubic-bezier(0.16,1,0.3,1);overflow-y:auto;box-shadow:-10px 0 40px rgba(37,99,235,0.08)}
 .history-panel.open{transform:translateX(0)}
-.history-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:199;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.history-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.3);z-index:199;opacity:0;pointer-events:none;transition:opacity 0.3s}
 .history-backdrop.open{opacity:1;pointer-events:auto}
 .lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:9997;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s}
 .lightbox.active{opacity:1;pointer-events:auto}
@@ -103,18 +127,47 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 30px var(--card) inset!important
 .lightbox-next{right:20px}
 .lightbox-counter{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:8px;background:rgba(0,0,0,0.6);color:#fff;font-size:14px}
 #confettiCanvas{position:fixed;inset:0;z-index:9996;pointer-events:none}
-.theme-toggle{width:40px;height:40px;border-radius:10px;background:var(--input-bg);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);transition:all 0.2s}
-.theme-toggle:hover{background:var(--border);color:var(--text)}
+.theme-toggle{width:40px;height:40px;border-radius:12px;background:var(--input-bg);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);transition:all 0.2s}
+.theme-toggle:hover{background:rgba(37,99,235,0.06);border-color:rgba(37,99,235,0.2);color:var(--text)}
 .skeleton{background:var(--input-bg);border-radius:8px;position:relative;overflow:hidden}
 .skeleton::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--border),transparent);background-size:200% 100%;animation:shimmer 1.5s infinite}
-.download-btn{font-weight:600;border-radius:10px;padding:14px 16px;transition:all 0.25s cubic-bezier(0.16,1,0.3,1);display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;border:none;color:#fff;font-size:14px;text-align:left}
-.download-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.2)}
+.download-btn{font-weight:600;border-radius:14px;padding:16px 18px;transition:all 0.25s cubic-bezier(0.16,1,0.3,1);display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;border:none;color:#fff;font-size:14px;text-align:left}
+.download-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.15)}
 .download-btn:active{transform:translateY(0) scale(0.97)}
 .download-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none}
-.copy-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:var(--input-bg);border:1px solid var(--border);color:var(--text-secondary);padding:6px 12px;border-radius:6px;font-size:12px;cursor:pointer;transition:all 0.2s;z-index:1}
-.copy-btn:hover{background:var(--border);color:var(--text)}
-.dl-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-@media(max-width:640px){.toast-container{left:16px;right:16px}.toast{min-width:unset;width:100%}.history-panel{width:100%}.badge{font-size:12px;padding:4px 10px}.dl-grid{grid-template-columns:1fr}.card,.card-static{padding:16px!important}.card .card,.card-static .card-static{padding:12px!important}}
+.copy-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:var(--input-bg);border:1px solid var(--border);color:var(--text-secondary);padding:6px 14px;border-radius:8px;font-size:12px;cursor:pointer;transition:all 0.2s;z-index:1}
+.copy-btn:hover{background:rgba(37,99,235,0.06);border-color:rgba(37,99,235,0.2);color:var(--text)}
+.dl-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.glass-morphism{background:rgba(200,230,255,0.45);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);border:1px solid rgba(37,99,235,0.18);box-shadow:0 8px 32px rgba(37,99,235,0.08),inset 0 1px 0 rgba(255,255,255,0.5);position:relative}
+.glass-morphism::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(37,99,235,0.2),transparent)}
+.glass-card{background:linear-gradient(135deg,rgba(200,230,255,0.6),rgba(220,240,255,0.4));backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(37,99,235,0.12);border-radius:24px;box-shadow:0 8px 32px rgba(37,99,235,0.08),inset 0 1px 0 rgba(255,255,255,0.4);transition:all 0.4s cubic-bezier(0.16,1,0.3,1);position:relative;overflow:hidden}
+.glass-card::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:conic-gradient(from 0deg,transparent,rgba(37,99,235,0.03),transparent,rgba(14,165,233,0.02),transparent);animation:glassRotate 8s linear infinite;opacity:0;transition:opacity 0.4s}
+.glass-card:hover::before{opacity:1}
+.glass-card:hover{border-color:rgba(37,99,235,0.18);box-shadow:0 12px 48px rgba(37,99,235,0.12),0 0 40px rgba(37,99,235,0.08);transform:translateY(-3px)}
+.glass-card::after{content:'';position:absolute;inset:0;border-radius:24px;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,0.2),transparent 50%);opacity:0;transition:opacity 0.4s}
+.glass-card:hover::after{opacity:1}
+.glass-nav{background:rgba(240,247,255,0.75);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);border-bottom:1px solid rgba(37,99,235,0.08);box-shadow:0 4px 24px rgba(37,99,235,0.06)}
+.glass-hero{background:radial-gradient(ellipse at 30% 50%,rgba(37,99,235,0.06),transparent 60%),radial-gradient(ellipse at 70% 30%,rgba(14,165,233,0.08),transparent 60%),var(--bg)}
+.glass-btn{background:linear-gradient(135deg,rgba(37,99,235,0.2),rgba(29,78,216,0.12));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(37,99,235,0.18);color:#1D4ED8;font-weight:600;border-radius:14px;padding:14px 28px;transition:all 0.3s cubic-bezier(0.16,1,0.3,1);cursor:pointer;position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px}
+.glass-btn:hover{background:linear-gradient(135deg,rgba(37,99,235,0.35),rgba(29,78,216,0.25));box-shadow:0 8px 30px rgba(37,99,235,0.2);border-color:rgba(37,99,235,0.3);transform:translateY(-1px)}
+.glass-btn:active{transform:translateY(0) scale(0.98)}
+.glass-input{width:100%;padding:16px 20px 16px 52px;border-radius:16px;background:rgba(240,248,255,0.5);border:1px solid rgba(37,99,235,0.12);color:var(--text);font-size:16px;outline:none;transition:all 0.35s cubic-bezier(0.16,1,0.3,1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.glass-input::placeholder{color:var(--text-tertiary)}
+.glass-input:focus{border-color:rgba(37,99,235,0.4);background:rgba(37,99,235,0.06);box-shadow:0 0 0 4px rgba(37,99,235,0.1),0 8px 30px rgba(37,99,235,0.1);backdrop-filter:blur(16px)}
+@keyframes glassRotate{to{transform:rotate(360deg)}}
+@keyframes blobFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-50px) scale(1.1)}66%{transform:translate(-20px,20px) scale(0.9)}}
+@keyframes glowPulse{0%,100%{opacity:0.3;transform:scale(1)}50%{opacity:0.6;transform:scale(1.05)}}
+@keyframes shimmerGlass{0%{background-position:-200% center}100%{background-position:200% center}}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.2;animation:blobFloat 12s ease-in-out infinite;pointer-events:none}
+.shimmer-border{position:relative}
+.shimmer-border::after{content:'';position:absolute;inset:-1px;border-radius:inherit;background:linear-gradient(90deg,transparent,rgba(37,99,235,0.25),transparent);background-size:200% center;animation:shimmerGlass 4s linear infinite;z-index:-1;opacity:0;transition:opacity 0.4s}
+.shimmer-border:hover::after{opacity:1}
+@keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.05)}28%{transform:scale(1)}42%{transform:scale(1.05)}56%{transform:scale(1)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.heartbeat{animation:heartbeat 2s ease-in-out infinite}
+@keyframes logoFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+.logo-float{animation:logoFloat 4s ease-in-out infinite}
+@media(max-width:640px){.toast-container{left:16px;right:16px}.toast{min-width:unset;width:100%}.history-panel{width:100%}.badge{font-size:12px;padding:4px 12px}.dl-grid{grid-template-columns:1fr}.card,.card-static,.glass-card{padding:16px!important}.card .card,.card-static .card-static{padding:12px!important}.glass-input{padding:14px 16px 14px 44px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -124,7 +177,7 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 30px var(--card) inset!important
 <div id="lightbox" class="lightbox">
   <button class="lightbox-close" id="lightboxClose"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   <button class="lightbox-nav lightbox-prev" id="lightboxPrev">‹</button>
-  <img id="lightboxImg" src="" alt="">
+  <img id="lightboxImg" src="">
   <button class="lightbox-nav lightbox-next" id="lightboxNext">›</button>
   <div class="lightbox-counter" id="lightboxCounter"></div>
 </div>
@@ -147,25 +200,25 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 30px var(--card) inset!important
 <div class="loader-overlay" id="loaderOverlay">
   <div class="loader-box">
     <div class="loader-spinner"></div>
-    <p style="font-size:15px;font-weight:600;color:#6C63FF">Processing</p>
-    <p style="font-size:13px;color:var(--text-secondary);margin-top:4px">Please wait a moment</p>
+    <p style="font-size:15px;font-weight:600;color:#2563EB">Processing</p>
+    <p style="font-size:13px;color:var(--text-secondary);margin-top:4px">Please wait a moment ✨</p>
   </div>
 </div>
 
 <div class="toast-container" id="toastContainer"></div>
 
-<nav style="border-bottom:1px solid var(--glass-border);background:var(--card);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);position:sticky;top:0;z-index:100;transition:background 0.3s;box-shadow:var(--glass-shadow)">
+<nav class="glass-nav" style="position:sticky;top:0;z-index:100;transition:all 0.3s">
   <div style="max-width:1100px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between">
     <div style="display:flex;align-items:center;gap:10px">
-      <div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#6C63FF,#3F3D9E);display:flex;align-items:center;justify-content:center">
+      <div class="logo-float" style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#2563EB,#0EA5E9);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(37,99,235,0.3);border:1px solid rgba(255,255,255,0.2)">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       </div>
-      <span style="font-weight:700;font-size:18px;letter-spacing:-0.02em;color:var(--text)">tiky<span style="color:#6C63FF">dl</span></span>
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:20px;letter-spacing:-0.02em;background:linear-gradient(135deg,#2563EB,#0EA5E9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">tiky<span style="background:linear-gradient(135deg,#2563EB,#0EA5E9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">dl</span></span>
     </div>
     <div style="display:flex;align-items:center;gap:10px">
       <button id="historyToggle" class="btn-ghost" title="History" style="position:relative">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        <span id="historyBadge" style="display:none;position:absolute;top:2px;right:2px;width:8px;height:8px;border-radius:50%;background:#ef4444"></span>
+        <span id="historyBadge" style="display:none;position:absolute;top:2px;right:2px;width:8px;height:8px;border-radius:50%;background:#EF4444"></span>
       </button>
       <button id="themeToggle" class="theme-toggle" title="Toggle theme">
         <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -177,19 +230,20 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 30px var(--card) inset!important
 
 <main style="max-width:1100px;margin:0 auto;padding:0 24px 80px">
 
-<div class="bg-radial" style="text-align:center;padding:56px 0 40px">
-  <div class="anim-fade-up" style="margin-bottom:16px">
-    <div style="width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#6C63FF,#3F3D9E);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;box-shadow:0 12px 40px rgba(108,99,255,0.25);animation:float 3s ease-in-out infinite">
+<div class="glass-hero" style="text-align:center;padding:64px 0 48px;position:relative;overflow:hidden;border-radius:0 0 24px 24px">
+  <div class="anim-fade-up" style="margin-bottom:20px">
+    <div class="anim-blue-glow" style="width:68px;height:68px;border-radius:20px;background:linear-gradient(135deg,#2563EB,#0EA5E9);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;box-shadow:0 12px 40px rgba(37,99,235,0.3),0 0 60px rgba(37,99,235,0.15);animation:float 3s ease-in-out infinite;backdrop-filter:blur(10px);position:relative;border:1px solid rgba(255,255,255,0.2)">
+      <div style="position:absolute;inset:0;border-radius:20px;border:1px solid rgba(255,255,255,0.15)"></div>
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
     </div>
-    <h1 style="font-size:48px;font-weight:900;letter-spacing:-0.03em;line-height:1;background:linear-gradient(135deg,var(--text) 35%,#6C63FF 65%,#00C9A7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">TIKYDL</h1>
+    <h1 style="font-family:'Space Grotesk',sans-serif;font-size:56px;font-weight:700;letter-spacing:-0.03em;line-height:1;background:linear-gradient(135deg,var(--text) 25%,#2563EB 55%,#0EA5E9 80%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">TIKYDL</h1>
   </div>
-  <p class="anim-fade-up stagger-1" style="font-size:17px;color:var(--text-secondary);max-width:480px;margin:0 auto;line-height:1.6">
-    Download TikTok videos, photos, and music — no watermark, no login, unlimited.
+  <p class="anim-fade-up stagger-1" style="font-size:18px;color:var(--text-secondary);max-width:480px;margin:0 auto;line-height:1.7">
+    Download TikTok videos, photos, and music — no watermark, no login, unlimited. ✨
   </p>
-  <div class="anim-fade-up stagger-2" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:20px">
+  <div class="anim-fade-up stagger-2" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:24px">
     <span class="badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Safe</span>
-    <span class="badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Fast</span>
+    <span class="badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 2 3 14 12 14 11 22"/></svg>Fast</span>
     <span class="badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>No Login</span>
     <span class="badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Photos</span>
     <span class="badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Music</span>
@@ -197,30 +251,28 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 30px var(--card) inset!important
 </div>
 
 <div class="card anim-fade-up stagger-3" style="padding:32px;position:relative;overflow:hidden" id="fetchSection">
-  <div style="position:absolute;top:-80px;right:-80px;width:240px;height:240px;border-radius:50%;background:rgba(108,99,255,0.05);pointer-events:none"></div>
+  <div style="position:absolute;top:-80px;right:-80px;width:240px;height:240px;border-radius:50%;background:rgba(37,99,235,0.04);pointer-events:none"></div>
   <div style="position:relative;z-index:1">
-    <h2 style="font-size:20px;font-weight:700;margin-bottom:4px">Download content</h2>
-    <p style="font-size:14px;color:var(--text-secondary);margin-bottom:24px">Paste a TikTok link below to get started</p>
-
+    <h2 style="font-size:22px;font-weight:700;margin-bottom:4px;letter-spacing:-0.01em">Download content</h2>
+    <p style="font-size:14px;color:var(--text-secondary);margin-bottom:24px">Paste a TikTok link below to get started 💙</p>
     <div style="display:flex;flex-direction:column;gap:12px">
       <div class="input-wrap">
         <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-        <input id="urlInput" class="input-field" type="url" placeholder="Paste TikTok link here..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <input id="urlInput" class="glass-input" type="url" placeholder="Paste TikTok link here..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
       </div>
       <button id="fetchBtn" class="btn-primary" style="display:flex;align-items:center;justify-content:center;padding:14px 28px;font-size:15px">
         <span id="fetchBtnText">Fetch</span>
         <svg id="fetchBtnSpinner" class="hidden anim-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>
       </button>
     </div>
-
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)">
-      <button id="pasteBtn" class="btn-secondary" style="padding:6px 14px;font-size:13px;border-radius:8px">
+      <button id="pasteBtn" class="btn-secondary" style="padding:6px 14px;font-size:13px;border-radius:10px">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
         Paste
       </button>
       <span style="font-size:13px;color:var(--text-tertiary);align-self:center">or try:</span>
-      <button class="example-btn btn-secondary" style="padding:6px 14px;font-size:13px;border-radius:8px">vm.tiktok.com/abc123</button>
-      <button class="example-btn btn-secondary" style="padding:6px 14px;font-size:13px;border-radius:8px">tiktok.com/@user/video/123</button>
+      <button class="example-btn btn-secondary" style="padding:6px 14px;font-size:13px;border-radius:10px">vm.tiktok.com/abc123</button>
+      <button class="example-btn btn-secondary" style="padding:6px 14px;font-size:13px;border-radius:10px">tiktok.com/@user/video/123</button>
     </div>
   </div>
 </div>
@@ -228,68 +280,102 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 30px var(--card) inset!important
 <div id="resultSkeleton" class="hidden" style="margin-top:32px;flex-direction:column;gap:16px">
   <div class="card-static" style="padding:24px"><div style="display:flex;gap:14px;align-items:center"><div class="skeleton" style="width:44px;height:44px;border-radius:10px"></div><div style="flex:1"><div class="skeleton" style="height:16px;width:160px;margin-bottom:8px"></div><div class="skeleton" style="height:12px;width:220px"></div></div></div></div>
   <div class="skeleton" style="aspect-ratio:16/9;border-radius:16px;width:100%"></div>
-  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px"><div class="skeleton" style="height:64px;border-radius:10px"></div><div class="skeleton" style="height:64px;border-radius:10px"></div><div class="skeleton" style="height:64px;border-radius:10px"></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px"><div class="skeleton" style="height:64px;border-radius:10px"></div><div class="skeleton" style="height:64px;border-radius:10px"></div><div class="skeleton" style="height:64px;border-radius:10px"></div></div>
 </div>
 
 <div id="result" class="hidden" style="margin-top:32px;flex-direction:column;gap:20px"></div>
 
 <div id="emptyState" style="text-align:center;padding:48px 0;margin-top:16px" class="anim-fade-up">
-  <div style="width:64px;height:64px;border-radius:16px;background:var(--brand-bg);display:flex;align-items:center;justify-content:center;margin:0 auto 16px">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6C63FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+  <div style="width:64px;height:64px;border-radius:20px;background:var(--brand-bg);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;backdrop-filter:blur(10px);border:1px solid rgba(37,99,235,0.1)">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
   </div>
   <h3 style="font-size:17px;font-weight:600;color:var(--text-secondary);margin-bottom:6px">Ready to download</h3>
-  <p style="font-size:14px;color:var(--text-tertiary);max-width:400px;margin:0 auto">Paste a TikTok URL above and click Fetch. Supports videos, photo slideshows, and music.</p>
+  <p style="font-size:14px;color:var(--text-tertiary);max-width:400px;margin:0 auto">Paste a TikTok URL above and click Fetch. Supports videos, photo slideshows, and music 💙</p>
 </div>
 
 <section style="margin-top:80px">
   <div style="text-align:center;margin-bottom:40px" class="anim-fade-up">
-    <h2 style="font-size:22px;font-weight:700">Why choose TIKYDL?</h2>
-    <p style="font-size:14px;color:var(--text-secondary);margin-top:8px">Everything you need to save TikTok content</p>
+    <h2 style="font-size:28px;font-weight:800;letter-spacing:-0.02em;background:linear-gradient(135deg,var(--text) 30%,#2563EB 60%,#0EA5E9 85%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Why choose TIKYDL?</h2>
+    <p style="font-size:14px;color:var(--text-secondary);margin-top:8px">Everything you need to save TikTok content ✨</p>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
-    <div class="card" style="padding:28px" class="anim-fade-up stagger-1">
-      <div style="width:40px;height:40px;border-radius:10px;background:var(--accent-bg);display:flex;align-items:center;justify-content:center;margin-bottom:16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00C9A7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+    <div class="card anim-fade-up stagger-1" style="padding:28px">
+      <div style="width:44px;height:44px;border-radius:14px;background:var(--accent-bg);display:flex;align-items:center;justify-content:center;margin-bottom:16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0891B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
       <h3 style="font-size:15px;font-weight:600;margin-bottom:6px">No Watermark</h3>
-      <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">Download videos in HD without any watermark — clean and original quality.</p>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">Download videos in pristine HD without any watermark — clean, original quality preserved.</p>
     </div>
-    <div class="card" style="padding:28px" class="anim-fade-up stagger-2">
-      <div style="width:40px;height:40px;border-radius:10px;background:var(--brand-bg);display:flex;align-items:center;justify-content:center;margin-bottom:16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6C63FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+    <div class="card anim-fade-up stagger-2" style="padding:28px">
+      <div style="width:44px;height:44px;border-radius:14px;background:var(--brand-bg);display:flex;align-items:center;justify-content:center;margin-bottom:16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
       <h3 style="font-size:15px;font-weight:600;margin-bottom:6px">Photo Support</h3>
-      <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">Download slideshows individually or all at once in full resolution.</p>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">Download photo slideshows individually or grab the entire set in full resolution.</p>
     </div>
-    <div class="card" style="padding:28px" class="anim-fade-up stagger-3">
-      <div style="width:40px;height:40px;border-radius:10px;background:var(--warn-bg);display:flex;align-items:center;justify-content:center;margin-bottom:16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF9F43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+    <div class="card anim-fade-up stagger-3" style="padding:28px">
+      <div style="width:44px;height:44px;border-radius:14px;background:var(--warn-bg);display:flex;align-items:center;justify-content:center;margin-bottom:16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
       <h3 style="font-size:15px;font-weight:600;margin-bottom:6px">Music Extraction</h3>
-      <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">Extract and save audio from any TikTok video as MP3.</p>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">Extract and save audio from any TikTok video directly as high-quality MP3.</p>
     </div>
-    <div class="card" style="padding:28px" class="anim-fade-up stagger-4">
-      <div style="width:40px;height:40px;border-radius:10px;background:var(--danger-bg);display:flex;align-items:center;justify-content:center;margin-bottom:16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+    <div class="card anim-fade-up stagger-4" style="padding:28px">
+      <div style="width:44px;height:44px;border-radius:14px;background:var(--danger-bg);display:flex;align-items:center;justify-content:center;margin-bottom:16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
       <h3 style="font-size:15px;font-weight:600;margin-bottom:6px">HD Quality</h3>
-      <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">Videos processed at highest available quality for the best experience.</p>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">Every video gets processed at the highest available quality for the best possible experience.</p>
     </div>
   </div>
 </section>
 
-<section id="how" style="margin-top:64px;margin-bottom:48px">
+<section id="how" style="margin-top:64px;margin-bottom:48px;position:relative">
+  <div class="blob" style="width:500px;height:500px;background:rgba(37,99,235,0.05);top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:-6s"></div>
   <div style="text-align:center;margin-bottom:40px" class="anim-fade-up">
-    <h2 style="font-size:22px;font-weight:700">How it works</h2>
-    <p style="font-size:14px;color:var(--text-secondary);margin-top:8px">Three simple steps, no account needed</p>
+    <div style="display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:24px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.12);margin-bottom:16px;font-size:13px;color:#1D4ED8;backdrop-filter:blur(10px)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Quick Guide 💙
+    </div>
+    <h2 style="font-size:28px;font-weight:800;letter-spacing:-0.02em;background:linear-gradient(135deg,var(--text) 30%,#2563EB 60%,#0EA5E9 85%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">How it works</h2>
+    <p style="font-size:15px;color:var(--text-secondary);margin-top:8px;max-width:400px;margin-left:auto;margin-right:auto">Three simple steps, no account needed — just paste and go</p>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px">
-    <div style="text-align:center;padding:32px 20px" class="anim-fade-up stagger-1">
-      <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#6C63FF,#3F3D9E);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-weight:700;font-size:18px;color:#fff;box-shadow:0 8px 24px rgba(108,99,255,0.2)">1</div>
-      <h3 style="font-size:15px;font-weight:600;margin-bottom:6px">Paste the link</h3>
-      <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">Copy any TikTok URL and paste it into the input field above.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;position:relative">
+    <div class="glass-card shimmer-border anim-fade-up stagger-1" style="padding:32px 28px;text-align:center">
+      <div style="width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,rgba(37,99,235,0.3),rgba(29,78,216,0.2));display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-weight:800;font-size:22px;color:#fff;box-shadow:0 8px 24px rgba(37,99,235,0.2);backdrop-filter:blur(10px);position:relative;border:1px solid rgba(255,255,255,0.15)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      </div>
+      <h3 style="font-size:17px;font-weight:700;margin-bottom:8px;letter-spacing:-0.01em">Paste the link</h3>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.7">Copy any TikTok URL and drop it into the input field above. Support for short links and full URLs.</p>
+      <div style="margin-top:16px;padding:8px 16px;border-radius:10px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.1);font-size:12px;color:#1D4ED8;font-weight:500;display:inline-block;backdrop-filter:blur(10px)">Step 1</div>
     </div>
-    <div style="text-align:center;padding:32px 20px" class="anim-fade-up stagger-2">
-      <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#6C63FF,#3F3D9E);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-weight:700;font-size:18px;color:#fff;box-shadow:0 8px 24px rgba(108,99,255,0.2)">2</div>
-      <h3 style="font-size:15px;font-weight:600;margin-bottom:6px">Fetch & preview</h3>
-      <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">Click Fetch to retrieve media details and preview before downloading.</p>
+    <div class="glass-card shimmer-border anim-fade-up stagger-2" style="padding:32px 28px;text-align:center">
+      <div style="width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,rgba(37,99,235,0.3),rgba(29,78,216,0.2));display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-weight:800;font-size:22px;color:#fff;box-shadow:0 8px 24px rgba(37,99,235,0.2);backdrop-filter:blur(10px);position:relative;border:1px solid rgba(255,255,255,0.15)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <h3 style="font-size:17px;font-weight:700;margin-bottom:8px;letter-spacing:-0.01em">Fetch & preview</h3>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.7">Hit Fetch to retrieve full media details. Preview the video, photos, or music before you commit.</p>
+      <div style="margin-top:16px;padding:8px 16px;border-radius:10px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.1);font-size:12px;color:#1D4ED8;font-weight:500;display:inline-block;backdrop-filter:blur(10px)">Step 2</div>
     </div>
-    <div style="text-align:center;padding:32px 20px" class="anim-fade-up stagger-3">
-      <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#6C63FF,#3F3D9E);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-weight:700;font-size:18px;color:#fff;box-shadow:0 8px 24px rgba(108,99,255,0.2)">3</div>
-      <h3 style="font-size:15px;font-weight:600;margin-bottom:6px">Download</h3>
-      <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">Choose your format — no watermark, with watermark, music, or photos.</p>
+    <div class="glass-card shimmer-border anim-fade-up stagger-3" style="padding:32px 28px;text-align:center">
+      <div style="width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,rgba(37,99,235,0.3),rgba(29,78,216,0.2));display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-weight:800;font-size:22px;color:#fff;box-shadow:0 8px 24px rgba(37,99,235,0.2);backdrop-filter:blur(10px);position:relative;border:1px solid rgba(255,255,255,0.15)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg>
+      </div>
+      <h3 style="font-size:17px;font-weight:700;margin-bottom:8px;letter-spacing:-0.01em">Download instantly</h3>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.7">Choose your format — no watermark, with watermark, music, or photos. Download at the highest quality.</p>
+      <div style="margin-top:16px;padding:8px 16px;border-radius:10px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.1);font-size:12px;color:#1D4ED8;font-weight:500;display:inline-block;backdrop-filter:blur(10px)">Step 3</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-top:40px;opacity:0.4">
+    <div style="height:2px;width:60px;background:linear-gradient(90deg,#2563EB,transparent);border-radius:2px"></div>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    <div style="height:2px;width:60px;background:linear-gradient(90deg,transparent,#2563EB);border-radius:2px"></div>
+  </div>
+</section>
+
+<section style="margin-top:64px;margin-bottom:48px;text-align:center">
+  <div class="anim-fade-up" style="display:inline-flex;align-items:center;justify-content:center;gap:0;background:linear-gradient(135deg,rgba(37,99,235,0.06),rgba(14,165,233,0.06));border:1px solid rgba(37,99,235,0.1);border-radius:24px;padding:32px 48px;backdrop-filter:blur(16px);position:relative;overflow:hidden">
+    <div style="position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:conic-gradient(from 0deg,transparent,rgba(37,99,235,0.03),transparent,rgba(14,165,233,0.02),transparent);animation:glassRotate 10s linear infinite;opacity:0.5"></div>
+    <div style="position:relative;z-index:1">
+      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:8px">Created with ❤️ by</p>
+      <div style="display:flex;align-items:center;gap:12px;justify-content:center">
+        <span style="font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:22px;background:linear-gradient(135deg,#2563EB,#0EA5E9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Marjhun</span>
+        <span style="font-size:20px;color:var(--text-tertiary)">&</span>
+        <span style="font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:22px;background:linear-gradient(135deg,#0EA5E9,#2563EB);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Saysey</span>
+      </div>
+      <p style="font-size:12px;color:var(--text-tertiary);margin-top:8px">2025 · TikTok Downloader</p>
     </div>
   </div>
 </section>
@@ -297,13 +383,7 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 30px var(--card) inset!important
 </main>
 
 <footer style="border-top:1px solid var(--border);padding:24px 0">
-  <div style="max-width:1100px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center">
-    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center">
-      <span style="font-size:13px;color:var(--text-secondary)">Made with</span>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="#ef4444" stroke="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-      <span style="font-size:13px;font-weight:600;color:#6C63FF">BSIS 1 A</span>
-      <span style="font-size:13px;color:var(--text-secondary)">· NTC</span>
-    </div>
+  <div style="max-width:1100px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
     <p style="font-size:12px;color:var(--text-tertiary);max-width:400px">For personal use only. We respect copyright and intellectual property rights. Not affiliated with TikTok.</p>
   </div>
 </footer>
@@ -391,17 +471,17 @@ function clearHistory() {
 function renderHistory() {
   const history = getHistory()
   if (history.length === 0) {
-    historyList.innerHTML = `<div style="text-align:center;padding:40px 0"><div style="width:44px;height:44px;border-radius:12px;background:var(--brand-bg);display:flex;align-items:center;justify-content:center;margin:0 auto 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6C63FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><p style="font-size:14px;color:var(--text-secondary)">No downloads yet</p><p style="font-size:13px;color:var(--text-tertiary);margin-top:4px">Your downloaded content will appear here</p></div>`
+    historyList.innerHTML = `<div style="text-align:center;padding:40px 0"><div style="width:44px;height:44px;border-radius:14px;background:var(--brand-bg);display:flex;align-items:center;justify-content:center;margin:0 auto 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><p style="font-size:14px;color:var(--text-secondary)">No downloads yet</p><p style="font-size:13px;color:var(--text-tertiary);margin-top:4px">Your downloaded content will appear here</p></div>`
     historyBadge.style.display = "none"
     return
   }
   historyBadge.style.display = history.length > 0 ? "block" : "none"
   historyList.innerHTML = history.map((h, i) => `
-    <div class="history-item" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer;transition:background 0.2s;animation:fadeUp 0.3s ease forwards;animation-delay:${i * 0.03}s;opacity:0" data-url="${h.url}">
-      <div style="width:40px;height:40px;border-radius:8px;overflow:hidden;flex-shrink:0;background:var(--bg-alt)">
+    <div class="history-item" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;cursor:pointer;transition:background 0.2s;animation:fadeUp 0.3s ease forwards;animation-delay:${i * 0.03}s;opacity:0" data-url="${h.url}">
+      <div style="width:40px;height:40px;border-radius:10px;overflow:hidden;flex-shrink:0;background:var(--bg-alt)">
         ${h.avatar ? `<img src="${h.avatar}" alt="" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'">` : ''}
         <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--brand-bg)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6C63FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${h.type === 'photo' ? '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>' : '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>'}</svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${h.type === 'photo' ? '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>' : '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>'}</svg>
         </div>
       </div>
       <div style="flex:1;min-width:0">
@@ -501,7 +581,7 @@ async function downloadFile(fileUrl, filename) {
 async function handleFetch() {
   const rawUrl = urlInput.value.trim()
   if (!rawUrl) {
-    urlInput.style.borderColor = "#ef4444"
+    urlInput.style.borderColor = "#EF4444"
     toast("Please enter a TikTok URL", "error")
     urlInput.focus()
     setTimeout(() => urlInput.style.borderColor = "", 1500)
@@ -509,7 +589,7 @@ async function handleFetch() {
   }
   const url = extractTikTokUrl(rawUrl)
   if (!url) {
-    urlInput.style.borderColor = "#ef4444"
+    urlInput.style.borderColor = "#EF4444"
     toast("Invalid TikTok URL. Make sure it contains tiktok.com", "error")
     setTimeout(() => urlInput.style.borderColor = "", 1500)
     return
@@ -535,7 +615,7 @@ async function handleFetch() {
     currentData = data
     renderResult(data)
     addToHistory(data)
-    toast("Content fetched successfully", "success")
+    toast("Content fetched successfully 💙", "success")
     confetti()
   } catch (err) {
     if (err.name === "AbortError") return
@@ -610,7 +690,7 @@ function renderResult(data) {
 
   const hasImages = data.images && data.images.length > 0
   const isVideo = data.play || data.wmplay
-  const avatar = data.author?.avatar || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='1'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E"
+  const avatar = data.author?.avatar || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='1'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E"
   const likes = fmtCount(data.digg_count ?? data.stats?.diggCount)
   const comments = fmtCount(data.comment_count ?? data.stats?.commentCount)
   const shares = fmtCount(data.share_count ?? data.stats?.shareCount)
@@ -618,7 +698,7 @@ function renderResult(data) {
   let html = `<div class="card-static anim-scale-in" style="padding:24px">
     <div style="display:flex;flex-direction:column;gap:16px">
       <div style="display:flex;align-items:center;gap:14px">
-        <img src="${avatar}" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid var(--border)" onerror="this.style.display='none'">
+        <img src="${avatar}" alt="" style="width:44px;height:44px;border-radius:12px;object-fit:cover;border:1px solid var(--border)" onerror="this.style.display='none'">
         <div style="flex:1;min-width:0">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             <span style="font-weight:600;font-size:15px">${data.author?.nickname || "Unknown"}</span>
@@ -632,7 +712,7 @@ function renderResult(data) {
         </div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        ${data.id ? `<div style="padding:8px 14px;border-radius:8px;background:var(--input-bg);display:flex;align-items:center;gap:8px;font-size:13px"><span style="color:var(--text-tertiary)">ID</span><span style="font-family:monospace;color:var(--text-secondary);font-size:12px">${data.id}</span></div>` : ''}
+        ${data.id ? `<div style="padding:8px 14px;border-radius:10px;background:var(--input-bg);display:flex;align-items:center;gap:8px;font-size:13px"><span style="color:var(--text-tertiary)">ID</span><span style="font-family:monospace;color:var(--text-secondary);font-size:12px">${data.id}</span></div>` : ''}
         <button id="copyLinkBtn" class="btn-secondary" style="padding:8px 14px;font-size:13px;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Copy link</button>
         <button id="shareBtn" class="btn-secondary" style="padding:8px 14px;font-size:13px;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</button>
       </div>
@@ -649,7 +729,7 @@ function renderResult(data) {
           Download all
         </button>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px">
         ${data.images.map((img, i) => `
           <div class="photo-tile">
             <img src="${img}" alt="Photo ${i+1}" loading="lazy" onerror="this.parentElement.innerHTML='<div style=\\'display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-tertiary);font-size:12px\\'>Failed</div>'">
@@ -669,41 +749,41 @@ function renderResult(data) {
     const desc = data.title || data.desc || ""
 
     html += `<div class="card-static anim-fade-up stagger-2" style="padding:24px">
-      <div style="position:relative;border-radius:10px;overflow:hidden;background:#000;margin-bottom:${desc ? "12" : "0"}px">
+      <div style="position:relative;border-radius:12px;overflow:hidden;background:#000;margin-bottom:${desc ? "12" : "0"}px">
         <video id="videoPreview" controls playsinline preload="none" style="width:100%;display:block;aspect-ratio:16/9;background:#000" src="${videoUrl}"></video>
-        ${duration ? `<span style="position:absolute;bottom:12px;right:12px;padding:4px 10px;border-radius:6px;background:rgba(0,0,0,0.7);font-size:12px;font-weight:500;color:#fff;pointer-events:none">${duration}</span>` : ""}
+        ${duration ? `<span style="position:absolute;bottom:12px;right:12px;padding:4px 10px;border-radius:8px;background:rgba(37,99,235,0.6);font-size:12px;font-weight:500;color:#fff;pointer-events:none;backdrop-filter:blur(4px)">${duration}</span>` : ""}
       </div>
       ${desc ? `<p style="font-size:13px;color:var(--text-secondary);text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${desc}</p>` : ""}
     </div>`
 
     html += `<div class="dl-grid anim-fade-up stagger-3">
-      <button id="dlNowm" class="download-btn" style="background:linear-gradient(135deg,#00C9A7,#00B894)">
+      <button id="dlNowm" class="download-btn" style="background:linear-gradient(135deg,#0891B2,#0E7490)">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <div style="text-align:left"><div style="font-size:13px;font-weight:600">No Watermark</div><div style="font-size:11px;opacity:0.7">HD quality</div></div>
       </button>
-      <button id="dlWm" class="download-btn" style="background:linear-gradient(135deg,#FF9F43,#EE8B2E)">
+      <button id="dlWm" class="download-btn" style="background:linear-gradient(135deg,#F59E0B,#D97706)">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <div style="text-align:left"><div style="font-size:13px;font-weight:600">With Watermark</div><div style="font-size:11px;opacity:0.7">Original</div></div>
       </button>
-      <button id="dlMusic" class="download-btn" style="background:linear-gradient(135deg,#6C63FF,#5A52D5)">
+      <button id="dlMusic" class="download-btn" style="background:linear-gradient(135deg,#2563EB,#1D4ED8)">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         <div style="text-align:left"><div style="font-size:13px;font-weight:600">Download Music</div><div style="font-size:11px;opacity:0.7">MP3 format</div></div>
       </button>
     </div>`
 
     if (data.music_info) {
-      const musicCover = data.music_info.cover || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='1'%3E%3Cpath d='M9 18V5l12-2v13'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Ccircle cx='18' cy='16' r='3'/%3E%3C/svg%3E"
+      const musicCover = data.music_info.cover || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='1'%3E%3Cpath d='M9 18V5l12-2v13'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Ccircle cx='18' cy='16' r='3'/%3E%3C/svg%3E"
       html += `<div class="card-static anim-fade-up stagger-4" style="padding:20px">
         <div style="display:flex;align-items:center;gap:16px">
           <div style="position:relative;flex-shrink:0">
-            <img src="${musicCover}" alt="" style="width:56px;height:56px;border-radius:10px;object-fit:cover;border:1px solid var(--border)" onerror="this.style.display='none'">
-            <div style="position:absolute;bottom:-4px;right:-4px;width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#6C63FF,#3F3D9E);display:flex;align-items:center;justify-content:center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+            <img src="${musicCover}" alt="" style="width:56px;height:56px;border-radius:12px;object-fit:cover;border:1px solid var(--border)" onerror="this.style.display='none'">
+            <div style="position:absolute;bottom:-4px;right:-4px;width:22px;height:22px;border-radius:8px;background:linear-gradient(135deg,#2563EB,#1D4ED8);display:flex;align-items:center;justify-content:center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
           </div>
           <div style="flex:1;min-width:0">
             <div style="font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${data.music_info.title || "Unknown track"}</div>
             <div style="font-size:13px;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px">${data.music_info.author || "Unknown artist"}</div>
             <div style="display:flex;align-items:center;gap:12px;margin-top:8px">
-              <button id="playMusicBtn" class="btn-secondary" style="padding:6px 14px;font-size:12px;border-radius:8px">
+              <button id="playMusicBtn" class="btn-secondary" style="padding:6px 14px;font-size:12px;border-radius:10px">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                 <span>Preview</span>
               </button>
@@ -819,7 +899,7 @@ function confetti() {
   canvas.width = window.innerWidth
   canvas.height = window.innerHeight
 
-  const colors = ["#6C63FF", "#00C9A7", "#FF9F43", "#ef4444", "#fff", "#8B85FF", "#FF6B9D"]
+  const colors = ["#2563EB", "#0EA5E9", "#3B82F6", "#60A5FA", "#1D4ED8", "#0891B2", "#3B82F6", "#DBEAFE", "#fff"]
   const particles = Array.from({length: 120}, () => ({
     x: Math.random() * canvas.width,
     y: Math.random() * canvas.height - canvas.height,
@@ -867,18 +947,18 @@ function confetti() {
 
 function toggleTheme() {
   const html = document.documentElement
-  const isDark = html.getAttribute("data-theme") === "dark"
-  html.setAttribute("data-theme", isDark ? "light" : "dark")
-  localStorage.setItem("tikydl_theme", isDark ? "light" : "dark")
-  themeIcon.innerHTML = isDark
-    ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
-    : '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+  const isBlue = html.getAttribute("data-theme") === "blue"
+  html.setAttribute("data-theme", isBlue ? "dark" : "blue")
+  localStorage.setItem("tikydl_theme", isBlue ? "dark" : "blue")
+  themeIcon.innerHTML = isBlue
+    ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+    : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
 }
 
 const savedTheme = localStorage.getItem("tikydl_theme")
 if (savedTheme) {
   document.documentElement.setAttribute("data-theme", savedTheme)
-  if (savedTheme === "light") {
+  if (savedTheme === "dark") {
     themeIcon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
   }
 }
